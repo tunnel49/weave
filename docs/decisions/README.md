@@ -6,9 +6,9 @@ has its own list too: [loom](https://github.com/tunnel49/loom/tree/main/docs/dec
 [tackler](https://github.com/tunnel49/tackler/tree/main/docs/decisions).
 
 - **Adding a setting that differs between organizations or environments, or a GitHub variable:** it goes in
-  a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch.md)
+  a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch/adr.md)
 - **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
-  its Google sign-in. [0012](0012-secrets-in-google-secret-manager.md)
+  its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
 
 ## Writing a record
 A record is for a choice that a later change would otherwise have to make again. That includes a "no".
@@ -27,14 +27,14 @@ It holds one decision, so that it can be replaced alone, in about 200 words at m
 
 **Look again when** <what would change the answer>
 
-**Evidence:** <date; what was tried, and a link to evidence/NNNN-short-title.md if there is more>
+**Evidence:** <date; what was tried, and a link to evidence.md if there is more>
 ```
 
-- **The file is `NNNN-short-title.md`.** New records start at 0011. 0001 to 0010 are kept free, because
-  some of loom's records may move here with their numbers
+- **Each decision has a folder, `NNNN-short-title/`,** with the record in `adr.md`. New records start at
+  0011. 0001 to 0010 are kept free, because some of loom's records may move here with their numbers
   ([loom#111](https://github.com/tunnel49/loom/issues/111)).
-- **Research goes in `evidence/`,** in a file with the record's name: what was tried, what was found and
-  what wasn't tested. It is opened only to question the decision.
+- **Research goes in `evidence.md` beside it,** if there is any: what was tried, what was found and what
+  wasn't tested. It is opened only to question the decision.
 - **Its line goes in the list,** starting with when it applies, in the words of someone who doesn't know
   the decision exists.
 - **A changed decision is a new record.** The old one gets a first line that links to the new one, and

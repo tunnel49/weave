@@ -19,4 +19,4 @@ in a file on the orphan branch `environment`, not in a GitHub variable and not o
 
 **Look again when** GitHub reviews changes to variables, or OpenTofu writes them from reviewed code.
 
-**Evidence:** 2026-12-23, [sources and where it applies](evidence/0011-settings-on-environment-branch.md).
+**Evidence:** 2026-12-23, [sources and where it applies](evidence.md).
