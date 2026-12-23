@@ -7,6 +7,8 @@ has its own list too: [loom](https://github.com/tunnel49/loom/tree/main/docs/dec
 
 - **Adding a setting that differs between organizations or environments, or a GitHub variable:** it goes in
   a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch.md)
+- **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
+  its Google sign-in. [0012](0012-secrets-in-google-secret-manager.md)
 
 ## Writing a record
 A record is for a choice that a later change would otherwise have to make again. That includes a "no".
