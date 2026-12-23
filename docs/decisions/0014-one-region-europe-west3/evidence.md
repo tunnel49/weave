@@ -1,4 +1,4 @@
-# Evidence for 0014: new things on Google Cloud go in europe-west3
+# Evidence for 0014: what isn't redundant is kept in one region, europe-west3
 
 Open this only to question [the decision](adr.md), or to see what is where. Everything here was read on
 2026-12-23 from documentation and from Tackler's configuration. Nothing was measured, and the live setup
