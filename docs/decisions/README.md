@@ -5,7 +5,8 @@ decision applies and what it is. Open a record when its line fits your change. T
 has its own list too: [loom](https://github.com/tunnel49/loom/tree/main/docs/decisions),
 [tackler](https://github.com/tunnel49/tackler/tree/main/docs/decisions).
 
-No records yet.
+- **Adding a setting that differs between organizations or environments, or a GitHub variable:** it goes in
+  a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch.md)
 
 ## Writing a record
 A record is for a choice that a later change would otherwise have to make again. That includes a "no".
