@@ -8,6 +8,24 @@ has its own list too: [loom](https://github.com/tunnel49/loom/tree/main/docs/dec
 **Provisional** marks a choice made to move on, without trying it or comparing the options. It holds like
 any other, but nobody has checked that it is the best one.
 
+- **Letting a Claude session work on GitHub, or a rule about who wrote a pull request:** sessions have a
+  machine user with Write and no more. [0015](0015-sessions-have-their-own-account/adr.md)
+- **Protecting a branch, or giving someone a way past a rule:** the organization's rulesets protect every repo,
+  and a repo adds only its checks. [0016](0016-merge-rules-for-the-organization/adr.md)
+- **Designing a review, or something a person has to check:** people reading code is temporary, and checks take
+  over. [0018](0018-reading-code-is-temporary/adr.md)
+- **Writing down a principle, or changing the audit:** governance is in Temple, and no repo's instructions quote
+  it. [0019](0019-governance-outside-the-repos/adr.md)
+- **Provisional. Choosing a language:** Go, and Deno for scripts in pipelines.
+  [0017](0017-provisional-go-and-deno/adr.md)
+- **Keeping dependencies up to date, or pinning a version by hand:** Renovate, run by ourselves.
+  [0022](0022-renovate-for-dependencies/adr.md)
+- **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
+  catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
+- **Provisional. Testing behaviour:** scenarios run straight from the spec, with a small runner of our own.
+  [0021](0021-provisional-own-spec-runner/adr.md)
+- **Provisional. Changing which issues are on which GitHub Project:** Goals, Themes and ideas get one of their
+  own. [0023](0023-provisional-project-for-direction/adr.md)
 - **Adding a setting that differs between organizations or environments, or a GitHub variable:** it goes in
   a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch/adr.md)
 - **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
