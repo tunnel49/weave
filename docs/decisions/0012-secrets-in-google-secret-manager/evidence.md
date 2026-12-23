@@ -1,6 +1,6 @@
 # Evidence: secrets live in Google Secret Manager
 
-Open this only to question [the decision](../0012-secrets-in-google-secret-manager.md).
+Open this only to question [the decision](adr.md).
 
 ## The question
 

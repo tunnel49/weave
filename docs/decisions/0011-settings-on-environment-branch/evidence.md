@@ -1,6 +1,6 @@
 # Evidence: settings live on a protected `environment` branch
 
-Open this only to question [the decision](../0011-settings-on-environment-branch.md).
+Open this only to question [the decision](adr.md).
 
 ## What GitHub offers
 

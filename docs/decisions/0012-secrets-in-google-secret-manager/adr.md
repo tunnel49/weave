@@ -19,4 +19,4 @@ it through its Google sign-in, so GitHub stores neither the secret nor a key to 
 
 **Look again when** there are many secrets, or a repo needs them without Google.
 
-**Evidence:** 2026-12-23, [a trial of SOPS](evidence/0012-secrets-in-google-secret-manager.md).
+**Evidence:** 2026-12-23, [a trial of SOPS](evidence.md).
