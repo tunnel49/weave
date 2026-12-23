@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weave, an AI factory</title>
+<meta name="claude:search" content="A one-page site presenting Weave, an open project where AI agents build changes from GitHub issues and people approve them. It introduces the repos Loom, Tackler and Temple, how they fit, and what works today against what is planned. A drawing of a half-woven cloth leads the page.">
+<meta name="description" content="Weave is an AI factory for software: a GitHub issue goes in, a reviewed pull request comes out. See how it fits together and what works today.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <nav aria-label="Main">
+    <b>Weave</b>
+    <a href="#change">How it works</a>
+    <a href="#repos">The repos</a>
+    <a href="https://github.com/tunnel49/weave">GitHub</a>
+  </nav>
+  <div class="lead">
+    <h1>An AI factory for software, and all it stands on</h1>
+    <p>You describe a small change in a GitHub issue. An agent builds it in a sealed sandbox, and a person approves the pull request before it is merged.</p>
+    <p>Weave is the open project around that: the factory, the infrastructure and the governance, all kept as code. It is under construction, and this page says which parts work.</p>
+  </div>
+  <svg class="cloth" viewBox="0 0 720 720" preserveAspectRatio="xMidYMin slice" role="img" aria-labelledby="cloth-title">
+    <title id="cloth-title">A cloth on a loom, woven from the bottom up. Three bands are labelled Tackler, Loom and Temple. Above them the threads are still bare: that part is planned.</title>
+    <defs>
+      <!-- One repeat of a 2/2 twill: where the upright thread lies on top of the crosswise one. -->
+      <g id="over"><rect x="3" y="-21" width="18" height="42" rx="5"/><path d="M7-16v32M12-18v36" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/></g>
+      <pattern id="twill" width="96" height="96" patternUnits="userSpaceOnUse">
+        <g fill="#1f2263">
+          <use href="#over" x="0" y="24"/><use href="#over" x="24" y="48"/><use href="#over" x="48" y="72"/>
+          <use href="#over" x="72" y="0"/><use href="#over" x="72" y="96"/>
+        </g>
+      </pattern>
+      <pattern id="warp" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M9 0v24M15 0v24" stroke="#1f2263" stroke-width="2.5"/></pattern>
+      <pattern id="ply" width="12" height="24" patternUnits="userSpaceOnUse"><path d="M0 23.5h12" stroke="#1f2263" stroke-opacity=".55" stroke-width="3"/><path d="M2 18l6-12" stroke="#1f2263" stroke-opacity=".16" stroke-width="2"/></pattern>
+    </defs>
+    <rect class="bare" width="720" height="264" fill="url(#warp)"/>
+    <rect y="264" width="720" height="96" fill="#8f9bf0"/>
+    <rect y="360" width="720" height="168" fill="#d0342c"/>
+    <rect y="528" width="720" height="192" fill="#fff"/>
+    <rect y="264" width="720" height="456" fill="url(#ply)"/>
+    <rect y="264" width="720" height="456" fill="url(#twill)"/>
+    <!-- The shuttle, leaving its thread at the edge of the cloth -->
+    <path d="M0 256H330Q372 256 392 226" fill="none" stroke="#8f9bf0" stroke-width="9"/>
+    <path d="M330 214Q400 172 500 172T670 214Q600 256 500 256T330 214Z" fill="#a8622c"/>
+    <path d="M330 214Q400 256 500 256T670 214Q600 236 500 236T330 214Z" fill="#7d431a"/>
+    <rect x="420" y="194" width="160" height="38" rx="19" fill="#4d260d"/>
+    <rect x="436" y="201" width="122" height="24" rx="10" fill="#8f9bf0"/>
+    <path d="M456 201v24M474 201v24M492 201v24M510 201v24M528 201v24" stroke="#1f2263" stroke-opacity=".3" stroke-width="3"/>
+    <g class="tags">
+      <g transform="translate(180 60)"><rect width="360" height="64" rx="4"/><text x="180" y="42">Planned: not yet woven</text></g>
+      <g transform="translate(180 282)"><rect width="360" height="60" rx="4"/><text x="180" y="40"><tspan>Temple</tspan>, the governance</text></g>
+      <g transform="translate(180 414)"><rect width="360" height="60" rx="4"/><text x="180" y="40"><tspan>Loom</tspan>, the factory</text></g>
+      <g transform="translate(180 584)"><rect width="360" height="60" rx="4"/><text x="180" y="40"><tspan>Tackler</tspan>, the foundation</text></g>
+    </g>
+  </svg>
+</header>
+
+<main>
+<section id="change" class="change">
+  <h2>From an issue to a merged change</h2>
+  <p class="intro">The factory opened its first pull requests on 23 December 2026, in <a href="https://github.com/tunnel49/loom-e2e">a small test repo</a>. This is one of them, from start to finish.</p>
+  <ol>
+    <li>
+      <h3>The issue</h3>
+      <p>It asks for one behaviour, as an example that can be tested.</p>
+      <pre><b>Given</b> an input of six lines
+<b>When</b>  tally runs with --min 2
+<b>Then</b>  it prints  3 warp
+                2 weft</pre>
+      <a href="https://github.com/tunnel49/loom-e2e/issues/45">Read the issue</a>
+    </li>
+    <li>
+      <h3>The run</h3>
+      <p>A person starts it. Three jobs follow, each on a fresh machine.</p>
+      <dl>
+        <dt>Prepare</dt><dd>packs only the files the agent may see</dd>
+        <dt>Act</dt><dd>runs the agent, which has no access to GitHub</dd>
+        <dt>Finalize</dt><dd>checks what changed, then opens the pull request</dd>
+      </dl>
+      <a href="https://github.com/tunnel49/loom/actions/runs/51321173016">See the run, under 3 minutes</a>
+    </li>
+    <li>
+      <h3>The pull request</h3>
+      <p>The agent wrote the code and a test for it. The repo’s own checks ran, a person approved it, and it was merged.</p>
+      <p class="files"><code>internal/tally/tally.go</code><code>internal/tally/tally_test.go</code></p>
+      <a href="https://github.com/tunnel49/loom-e2e/pull/46">Open the pull request</a>
+    </li>
+  </ol>
+</section>
+
+<section id="repos" class="repos">
+  <h2>Three repos, one cloth</h2>
+  <p class="intro">Tackler sets up the ground the others stand on. Loom builds changes there. Temple holds the rules a change has to pass, apart from the repos it checks, so that a change can’t rewrite its own rules.</p>
+
+  <article class="loom">
+    <div><h3><a href="https://github.com/tunnel49/loom">Loom</a></h3><p>The factory. Issues go in and reviewed pull requests come out. The agent’s sandbox opens only what each step names.</p></div>
+    <div><h4>Works today</h4><ul>
+      <li>One step, started by hand, builds one small change and opens its pull request</li>
+      <li>The agent runs with no network of its own and no credentials</li>
+      <li>An earlier set of agents, plain GitHub workflows, stays until the sandbox replaces them</li>
+    </ul></div>
+    <div class="plan"><h4>Planned</h4><ul>
+      <li>Temporal keeps track of each change, so labelling an issue is enough to start</li>
+      <li>A separate agent writes the behaviour tests before the change is built</li>
+      <li>The factory works on Weave’s own repos</li>
+    </ul></div>
+  </article>
+
+  <article class="tackler">
+    <div><h3><a href="https://github.com/tunnel49/tackler">Tackler</a></h3><p>The foundation. It manages the Google Cloud organization and GitHub as code, on top of OpenTofu.</p></div>
+    <div><h4>Works today</h4><ul>
+      <li>A push shows a plan of what would change, and a person approves before it is applied</li>
+      <li>Projects, access and encryption keys in Google Cloud</li>
+      <li>Repo settings, labels and merge rules on GitHub. It created the repo behind this page</li>
+    </ul></div>
+    <div class="plan"><h4>Planned</h4><ul>
+      <li>It takes over the rest of the GitHub setup that Loom still does itself</li>
+      <li>The factory’s secrets move to Google Secret Manager</li>
+    </ul></div>
+  </article>
+
+  <article class="temple">
+    <div><h3><a href="https://github.com/tunnel49/temple">Temple</a></h3><p>The governance. An audit of pull requests to Loom’s repos, kept outside them.</p></div>
+    <div><h4>Works today</h4><ul>
+      <li>The audit is wired up: it starts for a pull request and reports back as a check</li>
+    </ul></div>
+    <div class="plan"><h4>Planned</h4><ul>
+      <li>The rules it will check</li>
+    </ul></div>
+  </article>
+</section>
+
+<section class="open">
+  <h2>Follow the work</h2>
+  <p class="intro">Everything happens in the open, in issues and pull requests.</p>
+  <ul>
+    <li><a href="https://github.com/tunnel49/loom/blob/main/docs/factory-loop.md">The factory loop</a><span>How a change will travel once the whole factory runs</span></li>
+    <li><a href="https://github.com/tunnel49/loom/blob/main/docs/sandbox.md">The sandbox</a><span>How the agent is kept apart, and why that way</span></li>
+    <li><a href="https://github.com/tunnel49/weave/blob/main/docs/decisions/README.md">The decisions</a><span>What more than one repo has to follow</span></li>
+  </ul>
+</section>
+</main>
+
+<footer><p>Weave is a tunnel49 project. The status on this page is from 23 December 2026.</p><a href="https://github.com/tunnel49/weave/tree/main/site">Source of this page</a></footer>
+</body>
+</html>
