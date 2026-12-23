@@ -14,6 +14,8 @@ any other, but nobody has checked that it is the best one.
   its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
 - **Provisional. Writing specs, or choosing how changes are described:** OpenSpec stays for now, and no more is
   tied to it than needed. [0013](0013-provisional-keep-openspec/adr.md)
+- **Provisional. Placing something new on Google Cloud:** in `europe-west3`, where Temporal is.
+  [0014](0014-provisional-europe-west3/adr.md)
 
 ## Writing a record
 A record is for a choice that a later change would otherwise have to make again. That includes a "no".
