@@ -1,0 +1,39 @@
+# Decisions for every repo
+
+Read this list when you design a change, in any repo, before you choose anything. Each line says when a
+decision applies and what it is. Open a record when its line fits your change. The repo you are changing
+has its own list too: [loom](https://github.com/tunnel49/loom/tree/main/docs/decisions),
+[tackler](https://github.com/tunnel49/tackler/tree/main/docs/decisions).
+
+No records yet.
+
+## Writing a record
+A record is for a choice that a later change would otherwise have to make again. That includes a "no".
+It holds one decision, so that it can be replaced alone, in about 200 words at most:
+
+```markdown
+# <The decision, as a statement>
+
+**Decided:** <what holds from now on>
+
+**For your change**
+- <what someone designing a change has to do or leave alone>
+
+**Turned down**
+- <option>: <the reason, in a line>
+
+**Look again when** <what would change the answer>
+
+**Evidence:** <date; what was tried, and a link to evidence/NNNN-short-title.md if there is more>
+```
+
+- **The file is `NNNN-short-title.md`.** New records start at 0011. 0001 to 0010 are kept free, because
+  some of loom's records may move here with their numbers
+  ([loom#111](https://github.com/tunnel49/loom/issues/111)).
+- **Research goes in `evidence/`,** in a file with the record's name: what was tried, what was found and
+  what wasn't tested. It is opened only to question the decision.
+- **Its line goes in the list,** starting with when it applies, in the words of someone who doesn't know
+  the decision exists.
+- **A changed decision is a new record.** The old one gets a first line that links to the new one, and
+  leaves the list.
+- **From another repo,** name the repo with the number: `weave/ADR-0011`, linked to the file.
