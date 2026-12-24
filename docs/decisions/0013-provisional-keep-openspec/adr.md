@@ -8,7 +8,7 @@ on. The factory as a whole is our own, but that doesn't mean every piece has to 
 
 **What we take from it is thin:** the folders, a change that holds only what differs, and the commands that
 check and archive it. No step of the factory uses its skills. How scenarios are written and run is a choice of
-its own ([0021](../0021-provisional-own-spec-runner/adr.md)), and would outlive OpenSpec.
+its own ([0021](../0021-provisional-own-spec-runner/adr.md)), and can outlive OpenSpec.
 
 **For your change**
 - Describe a change in behaviour as an OpenSpec change, as the repo's `openspec/config.yaml` says.
