@@ -6,6 +6,10 @@ are changing. It is there for what it does, and can be replaced.
 **Why:** a ready-made way of writing specs is much cheaper to start with, and it gives a baseline to improve
 on. The factory as a whole is our own, but that doesn't mean every piece has to be made by hand.
 
+**What we take from it is thin:** the folders, a change that holds only what differs, and the commands that
+check and archive it. No step of the factory uses its skills. How scenarios are written and run is a choice of
+its own ([0021](../0021-provisional-own-spec-runner/adr.md)), and would outlive OpenSpec.
+
 **For your change**
 - Describe a change in behaviour as an OpenSpec change, as the repo's `openspec/config.yaml` says.
 - Don't tie more to OpenSpec than needed. Code that reads scenarios or tasks needs only their Markdown, and
@@ -27,8 +31,7 @@ each part is measured before and after a change, and kept only if it helps. They
 is a baseline, judgment is all you have, and to say so. This record does.
 
 **What would change our mind:** the same Tasks, built from specs in a form of our own, come out right more
-often or at less cost. Or failed builds keep coming from OpenSpec's format or commands, and not from what the
-spec says.
+often or at less cost.
 
 **Look again when** the factory builds loom's own Tasks routinely with the
 [work package](https://github.com/tunnel49/loom/issues/388) and Temporal in place, or when one of those has

@@ -15,8 +15,9 @@ with our own runner. Its first version runs its own spec.
 - Only naming the scenario in a comment above its test: nothing then checks that the test does what the
   scenario says.
 
-**Look again when** the runner needs something that godog has, or OpenSpec is replaced
-([0013](../0013-provisional-keep-openspec/adr.md)).
+**Look again when** another way to write scenarios that run is as clear to a person as these steps, which are
+Gherkin's and easier to read than a language made for the purpose. Also when the runner needs something that
+godog has, or OpenSpec is replaced ([0013](../0013-provisional-keep-openspec/adr.md)).
 
 **Evidence:** 2026-12-18. None beyond reading godog's documentation: it wasn't tried. The quickest way to specs
 that run was wanted first ([loom#284](https://github.com/tunnel49/loom/issues/284)).
