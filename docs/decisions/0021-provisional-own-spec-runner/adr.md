@@ -1,5 +1,8 @@
 # Provisional: specs run as tests with a small runner of our own
 
+**The requirement:** a specification that a person can read and a program can run, and that captures behaviour
+rather than details. Gherkin's steps, and any alternative to them, are measured against this.
+
 **Decided:** scenarios are written as GIVEN, WHEN and THEN steps and run straight from `spec.md` by `go test`,
 with our own runner. Its first version runs its own spec.
 
@@ -15,8 +18,8 @@ with our own runner. Its first version runs its own spec.
 - Only naming the scenario in a comment above its test: nothing then checks that the test does what the
   scenario says.
 
-**Look again when** another way to write scenarios that run is as clear to a person as these steps, which are
-Gherkin's and easier to read than a language made for the purpose. Also when the runner needs something that
+**Look again when** another way to write scenarios meets the requirement better than Gherkin, which has its
+limits but is clearer to read than a language made for the purpose. Also when the runner needs something that
 godog has, or OpenSpec is replaced ([0013](../0013-provisional-keep-openspec/adr.md)).
 
 **Evidence:** 2026-12-18. None beyond reading godog's documentation: it wasn't tried. The quickest way to specs
