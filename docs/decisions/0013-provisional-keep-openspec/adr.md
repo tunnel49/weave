@@ -20,7 +20,7 @@ on. The factory as a whole is our own, but that doesn't mean every piece has to 
 
 **The strongest case against:** Hyper-Agentic Engineering counts the specification as part of a team's
 [machinery](https://hyperagentic.org/#machinery), which is "unique to a system". Every team builds its own,
-"rather than relying on a predefined harness, spec-driven toolkit or skills framework", since
+"rather than relying on a predefined harness, spec-driven toolkit or skills framework". Elsewhere it says that
 ["no one design fits every team"](https://hyperagentic.org/#proving-the-process-before-assuming-it-can-be-trusted).
 By that view OpenSpec brings a shape that suited others, and we adopted it without measuring. We agree that
 each part is measured before and after a change, and kept only if it helps. They also say that before there
