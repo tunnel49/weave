@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weave, changes on their way</title>
+<meta name="description" content="Every change in Weave on one timeline: the factory's runs, the pull request and the merge, each with its link.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="changes.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main"><b><a href="../">Weave</a></b><a href="https://github.com/tunnel49/weave">GitHub</a></nav>
+  <h1>Changes on their way</h1>
+  <p id="now" role="status">Reading GitHub…</p>
+</header>
+<main>
+  <form id="controls">
+    <fieldset><legend>Show</legend>
+      <label><input type="radio" name="who" id="who-factory" value="factory" checked><span>The factory’s</span></label>
+      <label><input type="radio" name="who" id="who-all" value="all"><span>All</span></label>
+    </fieldset>
+    <fieldset><legend>Time</legend>
+      <label><input type="radio" name="hours" id="hours-24" value="24" checked><span>24 hours</span></label>
+      <label><input type="radio" name="hours" id="hours-72" value="72"><span>3 days</span></label>
+    </fieldset>
+    <button type="button" id="refresh">Refresh</button>
+  </form>
+  <ul class="key" aria-label="Colours">
+    <li><i class="write"></i>Agent writes</li><li><i class="review"></i>Agent reviews</li>
+    <li><i class="pr"></i>Pull request open</li><li><i class="merged"></i>Merged</li><li><i class="failed"></i>Run failed</li>
+  </ul>
+  <div id="cloth"></div>
+</main>
+<footer><p>Read from GitHub when the page opens. A run here is GitHub’s record of a Temporal flow and its steps.</p><a href="https://github.com/tunnel49/weave/tree/main/site/changes">Source of this page</a></footer>
+<script type="module" src="changes.js"></script>
+</body>
+</html>
