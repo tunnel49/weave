@@ -3,17 +3,15 @@
 **Decided:** each step from idea to code links to the step it came from. Anyone can start at a change in the repo and
 follow the links up to its idea. The repo holds the link, and the history stays on the issues.
 
-| From | Links to |
-|---|---|
-| Code | Its Task, which its pull request closes |
-| An OpenSpec change | Its Task, in a file that stays with the change when it is archived |
-| A Task | The Story, Bug or Proposal it serves, as a sub-issue |
-| A Story, Bug or Proposal | The idea or signal it came from |
+**What must hold**
+1. A pull request with code closes its Task.
+2. An OpenSpec change links its Task in its `proposal.md`, which stays with it when it is archived.
+3. A Task is a sub-issue of the Story, Bug or Proposal it serves. Routine maintenance is the exception.
+4. A Story, Bug or Proposal links the idea or signal it came from. If there is none, such as after a conversation, its
+   own text says what need it came from.
 
-**For your change**
-- Something that never had an issue, such as a need from a conversation, is written out where the trail ends.
-- Whatever makes an issue or a change, a person or the factory, also makes its link.
-- Issues and changes from before this record are left as they are.
+It holds for what is made after this record. Whatever makes an issue or a change, a person or the factory, also makes
+its link.
 
 **Turned down**
 - Copying the history into the repo: the copy goes stale, and the factory's agents would read it as instructions.
