@@ -1,0 +1,469 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "changes"
+  },
+  "spec": {
+    "title": "Changes on their way",
+    "time": {
+      "from": "now-24h",
+      "to": "now"
+    },
+    "refresh": "5m",
+    "schemaVersion": 41,
+    "templating": {
+      "list": [
+        {
+          "name": "trace",
+          "label": "Change (trace)",
+          "type": "textbox",
+          "query": "",
+          "hide": 2
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": 1,
+        "type": "state-timeline",
+        "title": "What the factory worked on",
+        "description": "A row for each change, a bar for each step an agent ran on it.",
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 16
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "grafanacloud-traces"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "{ resource.service.name = \"step\" } | select(span.change, name)",
+            "tableType": "spans",
+            "limit": 300,
+            "spss": 50
+          }
+        ],
+        "transformations": [
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "ms",
+              "mode": "binary",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Duration"
+                  }
+                },
+                "operator": "/",
+                "right": {
+                  "fixed": "1000000"
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "end",
+              "mode": "binary",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Start time"
+                  }
+                },
+                "operator": "+",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "ms"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "convertFieldType",
+            "options": {
+              "conversions": [
+                {
+                  "targetField": "end",
+                  "destinationType": "time"
+                }
+              ]
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "names": [
+                  "Start time",
+                  "end",
+                  "Name",
+                  "change"
+                ]
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "Start time",
+                  "desc": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "partitionByValues",
+            "options": {
+              "fields": [
+                "change"
+              ],
+              "keepFields": false,
+              "naming": {
+                "asLabels": true
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "Start time",
+                  "desc": false
+                }
+              ]
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "#8a8a85"
+                }
+              ]
+            },
+            "custom": {
+              "fillOpacity": 95,
+              "lineWidth": 0
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byType",
+                "options": "string"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "${__field.labels.change}"
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "implement": {
+                          "text": "Writes",
+                          "color": "#2a78d6",
+                          "index": 0
+                        },
+                        "propose": {
+                          "text": "Plans",
+                          "color": "#9085e9",
+                          "index": 1
+                        },
+                        "fix": {
+                          "text": "Fixes",
+                          "color": "#c98500",
+                          "index": 2
+                        },
+                        "review": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 3
+                        },
+                        "review-general": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 4
+                        },
+                        "review-second-model": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 5
+                        },
+                        "review-with-history": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 6
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "custom.hideFrom",
+                  "value": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "showValue": "never",
+          "rowHeight": 0.7,
+          "mergeValues": false,
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
+          }
+        }
+      },
+      {
+        "id": 2,
+        "type": "timeseries",
+        "title": "Builds each hour, by how they ended",
+        "gridPos": {
+          "x": 0,
+          "y": 16,
+          "w": 12,
+          "h": 8
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "grafanacloud-traces"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "{ resource.service.name = \"flow\" } | count_over_time() by (status)",
+            "step": "1h"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "drawStyle": "bars",
+              "fillOpacity": 90,
+              "lineWidth": 0,
+              "stacking": {
+                "mode": "normal"
+              }
+            },
+            "decimals": 0,
+            "min": 0
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byRegexp",
+                "options": "/error/"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Failed"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#d03b3b"
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byRegexp",
+                "options": "/unset|ok/"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Finished"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "fixed",
+                    "fixedColor": "#2a78d6"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "legend": {
+            "placement": "bottom",
+            "showLegend": true
+          }
+        }
+      },
+      {
+        "id": 3,
+        "type": "table",
+        "title": "Changes, the newest first",
+        "description": "Tap a change to see everything that happened to it below.",
+        "gridPos": {
+          "x": 12,
+          "y": 16,
+          "w": 12,
+          "h": 8
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "grafanacloud-traces"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "{ resource.service.name = \"flow\" }",
+            "tableType": "traces",
+            "limit": 50
+          }
+        ],
+        "transformations": [
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "Start time",
+                  "desc": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "Service": true,
+                "traceService": true
+              },
+              "renameByName": {
+                "Name": "Change",
+                "Start time": "Started",
+                "Duration": "Took"
+              },
+              "indexByName": {
+                "Name": 0,
+                "Start time": 1,
+                "Duration": 2
+              }
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {},
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Trace ID"
+              },
+              "properties": [
+                {
+                  "id": "custom.hideFrom",
+                  "value": {
+                    "legend": true,
+                    "tooltip": true,
+                    "viz": true
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Change"
+              },
+              "properties": [
+                {
+                  "id": "links",
+                  "value": [
+                    {
+                      "title": "Show this change",
+                      "url": "/d/changes?${__url_time_range}&var-trace=${__data.fields[\"Trace ID\"]}"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "type": "traces",
+        "title": "One change, from its first build to its pull request",
+        "gridPos": {
+          "x": 0,
+          "y": 24,
+          "w": 24,
+          "h": 16
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "grafanacloud-traces"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "$trace"
+          }
+        ]
+      }
+    ]
+  }
+}

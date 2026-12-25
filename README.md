@@ -23,5 +23,11 @@ a plan changes, update the page and the date in its footer.
 build step: the reader's browser asks GitHub's public API, which answers 60 times an hour without a sign-in.
 Opening or refreshing the page takes 2 of those, and 2 searches that GitHub counts apart.
 
+## The dashboards
+`grafana/` holds the dashboards of [our Grafana](https://tunnel49.grafana.net), one JSON file each. Grafana is to read them
+from `main` itself, so a merge changes the dashboard. They show the traces that loom's builds send
+([what is in them](https://github.com/tunnel49/loom/blob/main/openspec/specs/runs-in-grafana/spec.md)). A dashboard's name in
+Grafana's addresses is its `metadata.name`.
+
 The repo is public. Changes follow
 [loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md).
