@@ -12,6 +12,8 @@ any other, but nobody has checked that it is the best one.
   machine user with Write and no more. [0015](0015-sessions-have-their-own-account/adr.md)
 - **Protecting a branch, or giving someone a way past a rule:** the organization's rulesets protect every repo,
   and a repo adds only its checks. [0016](0016-merge-rules-for-the-organization/adr.md)
+- **Filing an issue, or writing an OpenSpec change:** it links to what it came from, so that every change leads back
+  to its idea. [0025](0025-every-change-leads-to-its-idea/adr.md)
 - **Designing a review, or something a person has to check:** people reading code is temporary, and checks take
   over. [0018](0018-reading-code-is-temporary/adr.md)
 - **Writing down a principle, or changing the audit:** governance is in Temple, and no repo's instructions quote
