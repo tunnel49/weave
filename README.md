@@ -19,5 +19,9 @@ either.
 changes it publishes it to https://tunnel49.github.io/weave/. When something on the page starts to work, or
 a plan changes, update the page and the date in its footer.
 
+`site/changes/` shows every change on a timeline, from the factory's runs to the merge. It has no data and no
+build step: the reader's browser asks GitHub's public API, which answers 60 times an hour without a sign-in.
+Opening or refreshing the page takes 2 of those, and 2 searches that GitHub counts apart.
+
 The repo is public. Changes follow
 [loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md).
