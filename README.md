@@ -24,7 +24,7 @@ build step: the reader's browser asks GitHub's public API, which answers 60 time
 Opening or refreshing the page takes 2 of those, and 2 searches that GitHub counts apart.
 
 ## The dashboards
-`grafana/` holds the dashboards of [our Grafana](https://tunnel49.grafana.net), one JSON file each. Grafana is to read them
+`grafana/` holds the dashboards of [our Grafana](https://tunnel49.grafana.net), one JSON file each. Grafana reads them
 from `main` itself, so a merge changes the dashboard. They show the traces that loom's builds send
 ([what is in them](https://github.com/tunnel49/loom/blob/main/openspec/specs/runs-in-grafana/spec.md)). A dashboard's name in
 Grafana's addresses is its `metadata.name`.

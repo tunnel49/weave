@@ -12,17 +12,6 @@
     },
     "refresh": "5m",
     "schemaVersion": 41,
-    "templating": {
-      "list": [
-        {
-          "name": "trace",
-          "label": "Change (trace)",
-          "type": "textbox",
-          "query": "",
-          "hide": 2
-        }
-      ]
-    },
     "panels": [
       {
         "id": 1,
@@ -260,7 +249,7 @@
           "x": 0,
           "y": 16,
           "w": 12,
-          "h": 8
+          "h": 12
         },
         "datasource": {
           "type": "tempo",
@@ -343,12 +332,12 @@
         "id": 3,
         "type": "table",
         "title": "Changes, the newest first",
-        "description": "Tap a change to see everything that happened to it below.",
+        "description": "Tap a change to see everything that happened to it. \"Worked\" adds up its steps, without the time it waited.",
         "gridPos": {
           "x": 12,
           "y": 16,
           "w": 12,
-          "h": 8
+          "h": 12
         },
         "datasource": {
           "type": "tempo",
@@ -362,40 +351,84 @@
               "uid": "grafanacloud-traces"
             },
             "queryType": "traceql",
-            "query": "{ resource.service.name = \"flow\" }",
-            "tableType": "traces",
-            "limit": 50
+            "query": "{ resource.service.name = \"step\" } | select(span.change)",
+            "tableType": "spans",
+            "limit": 300,
+            "spss": 50
           }
         ],
         "transformations": [
           {
-            "id": "sortBy",
+            "id": "calculateField",
             "options": {
-              "sort": [
-                {
-                  "field": "Start time",
-                  "desc": true
+              "alias": "s",
+              "mode": "binary",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "Duration"
+                  }
+                },
+                "operator": "/",
+                "right": {
+                  "fixed": "1000000000"
                 }
-              ]
+              }
+            }
+          },
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "change": {
+                  "operation": "groupby",
+                  "aggregations": []
+                },
+                "traceIdHidden": {
+                  "operation": "groupby",
+                  "aggregations": []
+                },
+                "s": {
+                  "operation": "aggregate",
+                  "aggregations": [
+                    "sum"
+                  ]
+                },
+                "Start time": {
+                  "operation": "aggregate",
+                  "aggregations": [
+                    "max"
+                  ]
+                }
+              }
             }
           },
           {
             "id": "organize",
             "options": {
-              "excludeByName": {
-                "Service": true,
-                "traceService": true
-              },
               "renameByName": {
-                "Name": "Change",
-                "Start time": "Started",
-                "Duration": "Took"
+                "change": "Change",
+                "Start time (max)": "Last step",
+                "s (sum)": "Worked"
               },
               "indexByName": {
-                "Name": 0,
-                "Start time": 1,
-                "Duration": 2
+                "change": 0,
+                "Start time (max)": 1,
+                "s (sum)": 2,
+                "traceIdHidden": 3
               }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "Last step",
+                  "desc": true
+                }
+              ]
             }
           }
         ],
@@ -405,7 +438,7 @@
             {
               "matcher": {
                 "id": "byName",
-                "options": "Trace ID"
+                "options": "traceIdHidden"
               },
               "properties": [
                 {
@@ -421,15 +454,55 @@
             {
               "matcher": {
                 "id": "byName",
+                "options": "Last step"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "dateTimeFromNow"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 115
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Worked"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "s"
+                },
+                {
+                  "id": "decimals",
+                  "value": 0
+                },
+                {
+                  "id": "custom.width",
+                  "value": 85
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
                 "options": "Change"
               },
               "properties": [
                 {
+                  "id": "custom.minWidth",
+                  "value": 90
+                },
+                {
                   "id": "links",
                   "value": [
                     {
-                      "title": "Show this change",
-                      "url": "/d/changes?${__url_time_range}&var-trace=${__data.fields[\"Trace ID\"]}"
+                      "title": "Show what happened to it",
+                      "url": "/d/change?${__url_time_range}&var-trace=${__data.fields[\"traceIdHidden\"]}"
                     }
                   ]
                 }
@@ -437,32 +510,6 @@
             }
           ]
         }
-      },
-      {
-        "id": 4,
-        "type": "traces",
-        "title": "One change, from its first build to its pull request",
-        "gridPos": {
-          "x": 0,
-          "y": 24,
-          "w": 24,
-          "h": 16
-        },
-        "datasource": {
-          "type": "tempo",
-          "uid": "grafanacloud-traces"
-        },
-        "targets": [
-          {
-            "refId": "A",
-            "datasource": {
-              "type": "tempo",
-              "uid": "grafanacloud-traces"
-            },
-            "queryType": "traceql",
-            "query": "$trace"
-          }
-        ]
       }
     ]
   }
