@@ -1,3 +1,5 @@
+Replaced by [0030](../0030-our-own-spec-format/adr.md), 2026-12-26.
+
 # Provisional: OpenSpec stays for now
 
 **Decided:** specs and changes to them are written with OpenSpec, as today, while other parts of the factory

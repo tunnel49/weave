@@ -39,6 +39,8 @@ any other, but nobody has checked that it is the best one.
   tied to it than needed. [0013](0013-provisional-keep-openspec/adr.md)
 - **Proposing a change to a spec, approving one, or reading a proposal:** it is an artifact on its Task's issue,
   and only a text with a signed approval is built. [0031](0031-proposals-on-the-task/adr.md)
+- **Writing specs, or choosing how changes to them are described or checked:** our own format, for single
+  scenarios, with our own check and merge in place of OpenSpec. [0030](0030-our-own-spec-format/adr.md)
 - **Placing something on Google Cloud, or picking a zone:** what isn't redundant is kept together, in
   `europe-west3`, where Temporal is. [0014](0014-one-region-europe-west3/adr.md)
 
