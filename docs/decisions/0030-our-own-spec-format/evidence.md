@@ -1,0 +1,105 @@
+# Evidence: our own format for specs
+
+2026-12-26, on loom `9e3971d`, tackler `b187691` and OpenSpec 2.3.0.
+
+## What we use of OpenSpec
+Two commands: `validate` in ci, and `archive` when a change is built. Behind them are 65 other packages and about 6,700
+lines of JavaScript ([weave#71](https://github.com/tunnel49/weave/issues/71)). No step of the factory uses its skills.
+OpenSpec's [changelog](https://github.com/Fission-AI/OpenSpec/blob/main/CHANGELOG.md) for 2.3.0 says of archive's merge:
+"We'll continue fixing bugs, but don't plan to add new merge features."
+
+## How small a merge can be
+A script of about 40 lines merged every change archived on `main` again, and its result was compared with the spec in
+the same commit. Blank lines weren't compared.
+
+| Repo | Specs merged | Same requirements | Others |
+|---|---|---|---|
+| loom | 122 | 121 | 1 |
+| loom-e2e | 3 | 3 | 0 |
+| tackler | 361 | 331 | 30: 16 differ, 10 refused, 4 where the spec was deleted |
+
+- In 33 of loom's 121 and 75 of tackler's 331, the order of the requirements or the Purpose differed.
+- loom's one difference is a commit that archived two changes to the same requirement at once. The order in which they
+  are merged decides which one stays.
+- tackler's 30 weren't looked into one by one. One commit there can archive several changes that build on each other, and
+  the script took them by name.
+
+So the merge itself is small, and the order matters. One build merges one proposal, so the order is then that of the
+pull requests on `main`. The first change to be built can use these past merges as its tests.
+
+## Why scenarios and not requirements
+OpenSpec's changed requirement repeats all its scenarios. In our archives, 567 requirements were changed so, and 1,034
+of the 1,854 scenarios written in them were copied without a change. Nobody can see that when reading the proposal.
+
+Names can identify scenarios: of 1,766 in loom and tackler, one name is used twice in the same spec.
+
+## The form
+```markdown
+## ADDED Scenarios
+
+### Requirement: Counts each distinct line
+
+#### Scenario: A blank line between two others
+- **WHEN** …
+- **THEN** …
+
+## MODIFIED Scenarios
+
+### Requirement: Counts each distinct line
+
+#### Scenario: Empty input
+- **WHEN** …
+- **THEN** …
+
+## REMOVED Scenarios
+
+### Requirement: Counts each distinct line
+
+#### Scenario: The last line has no line ending
+```
+
+- The requirement's heading only says where the scenario belongs. A new scenario comes last in it.
+- `ADDED Requirements` brings a new requirement with all its scenarios. `REMOVED Requirements` takes one away with all of
+  them.
+- `MODIFIED Requirements` holds the requirement's new text and no scenarios. The scenarios stay as they are.
+- `RENAMED Scenarios` and `RENAMED Requirements` have OpenSpec's lines `FROM:` and `TO:`. There were 12 renames in our
+  archives. Without them, a new name looks like one scenario removed and another added.
+- `MODIFIED Requirements` means something else here than in OpenSpec. So no file is read in both ways: OpenSpec's form
+  holds for what is on `main`, and ours for what is on the branch `proposals`
+  ([0031](../0031-proposals-on-their-own-branch/adr.md)).
+
+## What the check finds, and when
+| Fault | Found by |
+|---|---|
+| A changed, removed or renamed scenario that `main` doesn't have, or an added one that it has | the merge, in memory |
+| A line that isn't a step, or a scenario without a check | dialekt reading the merged spec |
+| A sentence that nobody has defined, and that the proposal doesn't list | dialekt, with `main`'s words and the listed ones |
+| A listed sentence that can be read as one that exists | dialekt's check for clashes |
+| A listed sentence that the build didn't define | the build's own ci, which has only the real words |
+
+dialekt's words are plain text, and a spec can be checked against them without running a function
+([its proposal](https://github.com/tunnel49/loom/pull/766)). That is why a proposal can bring words that have no code yet.
+A person approves those words along with the scenarios.
+
+The check runs three times: by the agent that writes the proposal, which can then correct it, on the proposal's pull
+request, before anyone reads it, and before the build, since `main` may have changed. The merge should never be the first
+to find a fault.
+
+## Changes in order
+Each is one small change, and no Task is filed before the record is approved. Those marked *by hand* touch workflows or
+Tackler, where the factory can't work.
+
+1. finalize merges a change into the specs with our own Go code, in OpenSpec's form. This ends `npm ci` there.
+2. A command in Go checks specs and changes. *By hand:* the ci of loom, loom-e2e and tackler runs it in place of
+   `validate`. OpenSpec is then gone from every build.
+3. *By hand:* the branch `proposals`, its rules and its workflow, in loom-e2e first.
+4. The steps and the flow read a proposal from the branch at one commit, and from `main` when it is still there.
+5. The step `propose` runs the check itself, and opens its pull request into the branch.
+6. A build's pull request holds no file of its proposal. The flow removes the proposal from the branch after the merge.
+7. Proposals are written for single scenarios.
+8. The check reads the merged spec with dialekt, and takes the words that a proposal lists. This waits for
+   [loom#762](https://github.com/tunnel49/loom/issues/762).
+9. When the changes that wait on `main` are built, `openspec/changes/` goes from `main`, archive included, and so do
+   OpenSpec's skills.
+
+Not tested: the form for scenarios, and the check with dialekt, which isn't built.
