@@ -41,12 +41,12 @@
         "id": 1,
         "type": "state-timeline",
         "title": "What the factory worked on",
-        "description": "A row for each change, a bar where an agent started a step for it.",
+        "description": "A row for each open Theme, a bar where an agent started a step for it. Work in two Themes shows in both.",
         "gridPos": {
           "x": 0,
           "y": 0,
           "w": 24,
-          "h": 16
+          "h": 10
         },
         "datasource": {
           "type": "tempo",
@@ -60,13 +60,46 @@
               "uid": "grafanacloud-traces"
             },
             "queryType": "traceql",
-            "query": "{ resource.service.name = \"step\" } | max_over_time(span:duration) by (span.change)",
+            "query": "{ resource.service.name = \"theme\" && span.theme != nil } | max_over_time(span.at) by (span.theme)",
             "step": "10m"
+          },
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "{ resource.service.name = \"theme\" } | max_over_time(span.at) by (span.theme, resource.service.name)",
+            "step": "10m"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "pattern": "^(?!.*service).*$|\\bnil\\b"
+              }
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^.*service.*$",
+              "renamePattern": "No Theme"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^(?=.{23})(.{1,20})\\s.+$",
+              "renamePattern": "$1…"
+            }
           }
         ],
         "fieldConfig": {
           "defaults": {
-            "displayName": "${__field.labels[\"span.change\"]}",
             "color": {
               "mode": "thresholds"
             },
@@ -75,10 +108,15 @@
               "steps": [
                 {
                   "value": null,
+                  "color": "panel-bg"
+                },
+                {
+                  "value": 1,
                   "color": "#2a78d6"
                 }
               ]
             },
+            "unit": "dateTimeAsIso",
             "custom": {
               "fillOpacity": 100,
               "lineWidth": 0,
@@ -102,7 +140,7 @@
         "title": "Builds each hour, by how they ended",
         "gridPos": {
           "x": 0,
-          "y": 16,
+          "y": 10,
           "w": 12,
           "h": 12
         },
@@ -190,7 +228,7 @@
         "description": "Tap a change to see everything that happened to it. This adds up its steps, without the time it waited.",
         "gridPos": {
           "x": 12,
-          "y": 16,
+          "y": 10,
           "w": 12,
           "h": 12
         },
