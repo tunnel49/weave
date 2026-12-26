@@ -20,6 +20,9 @@ any other, but nobody has checked that it is the best one.
   it. [0019](0019-governance-outside-the-repos/adr.md)
 - **Provisional. Choosing a language:** Go, and Deno for scripts in pipelines.
   [0017](0017-provisional-go-and-deno/adr.md)
+- **Calling a service, reading a setting, or writing a stand-in for a test:** the core has no configuration, adapters
+  decide nothing, and what stands in for the outside is kept apart from both.
+  [0026](0026-the-core-has-no-configuration/adr.md)
 - **Changing a stand-in for a real service, or needing something new from it:** it is a component of its own, measured by
   the real thing, and whoever writes the code asks for what is missing.
   [0027](0027-a-scaffold-is-a-component/adr.md)
