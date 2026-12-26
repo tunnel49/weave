@@ -60,7 +60,7 @@
               "uid": "grafanacloud-traces"
             },
             "queryType": "traceql",
-            "query": "{ resource.service.name = \"step\" } | count_over_time() by (span.change)",
+            "query": "{ resource.service.name = \"step\" } | max_over_time(span:duration) by (span.change)",
             "step": "10m"
           }
         ],
@@ -75,17 +75,14 @@
               "steps": [
                 {
                   "value": null,
-                  "color": "#2b2e34"
-                },
-                {
-                  "value": 1,
                   "color": "#2a78d6"
                 }
               ]
             },
             "custom": {
               "fillOpacity": 100,
-              "lineWidth": 0
+              "lineWidth": 0,
+              "insertNulls": 660000
             }
           },
           "overrides": []
