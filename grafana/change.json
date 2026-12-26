@@ -10,16 +10,56 @@
       "from": "now-24h",
       "to": "now"
     },
-    "refresh": "5m",
+    "refresh": "1m",
     "schemaVersion": 41,
+    "timepicker": {
+      "quick_ranges": [
+        {
+          "from": "now-3h",
+          "to": "now",
+          "display": "Last 3 hours"
+        },
+        {
+          "from": "now-6h",
+          "to": "now",
+          "display": "Last 6 hours"
+        },
+        {
+          "from": "now-12h",
+          "to": "now",
+          "display": "Last 12 hours"
+        },
+        {
+          "from": "now-24h",
+          "to": "now",
+          "display": "Last 24 hours"
+        }
+      ]
+    },
     "panels": [
+      {
+        "id": 2,
+        "type": "text",
+        "title": "",
+        "transparent": true,
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 2
+        },
+        "options": {
+          "mode": "markdown",
+          "content": "Tap a change in [All changes](/d/changes) to see it here."
+        }
+      },
       {
         "id": 1,
         "type": "traces",
         "title": "From its first run to its pull request",
         "gridPos": {
           "x": 0,
-          "y": 0,
+          "y": 2,
           "w": 24,
           "h": 22
         },

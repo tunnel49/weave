@@ -10,14 +10,38 @@
       "from": "now-24h",
       "to": "now"
     },
-    "refresh": "5m",
+    "refresh": "1m",
     "schemaVersion": 41,
+    "timepicker": {
+      "quick_ranges": [
+        {
+          "from": "now-3h",
+          "to": "now",
+          "display": "Last 3 hours"
+        },
+        {
+          "from": "now-6h",
+          "to": "now",
+          "display": "Last 6 hours"
+        },
+        {
+          "from": "now-12h",
+          "to": "now",
+          "display": "Last 12 hours"
+        },
+        {
+          "from": "now-24h",
+          "to": "now",
+          "display": "Last 24 hours"
+        }
+      ]
+    },
     "panels": [
       {
         "id": 1,
         "type": "state-timeline",
         "title": "What the factory worked on",
-        "description": "A row for each change, a bar for each step an agent ran on it.",
+        "description": "A row for each change, a bar where an agent started a step for it.",
         "gridPos": {
           "x": 0,
           "y": 0,
@@ -36,115 +60,13 @@
               "uid": "grafanacloud-traces"
             },
             "queryType": "traceql",
-            "query": "{ resource.service.name = \"step\" } | select(span.change, name)",
-            "tableType": "spans",
-            "limit": 300,
-            "spss": 50
-          }
-        ],
-        "transformations": [
-          {
-            "id": "calculateField",
-            "options": {
-              "alias": "ms",
-              "mode": "binary",
-              "binary": {
-                "left": {
-                  "matcher": {
-                    "id": "byName",
-                    "options": "Duration"
-                  }
-                },
-                "operator": "/",
-                "right": {
-                  "fixed": "1000000"
-                }
-              }
-            }
-          },
-          {
-            "id": "calculateField",
-            "options": {
-              "alias": "end",
-              "mode": "binary",
-              "binary": {
-                "left": {
-                  "matcher": {
-                    "id": "byName",
-                    "options": "Start time"
-                  }
-                },
-                "operator": "+",
-                "right": {
-                  "matcher": {
-                    "id": "byName",
-                    "options": "ms"
-                  }
-                }
-              }
-            }
-          },
-          {
-            "id": "convertFieldType",
-            "options": {
-              "conversions": [
-                {
-                  "targetField": "end",
-                  "destinationType": "time"
-                }
-              ]
-            }
-          },
-          {
-            "id": "filterFieldsByName",
-            "options": {
-              "include": {
-                "names": [
-                  "Start time",
-                  "end",
-                  "Name",
-                  "change"
-                ]
-              }
-            }
-          },
-          {
-            "id": "sortBy",
-            "options": {
-              "sort": [
-                {
-                  "field": "Start time",
-                  "desc": true
-                }
-              ]
-            }
-          },
-          {
-            "id": "partitionByValues",
-            "options": {
-              "fields": [
-                "change"
-              ],
-              "keepFields": false,
-              "naming": {
-                "asLabels": true
-              }
-            }
-          },
-          {
-            "id": "sortBy",
-            "options": {
-              "sort": [
-                {
-                  "field": "Start time",
-                  "desc": false
-                }
-              ]
-            }
+            "query": "{ resource.service.name = \"step\" } | count_over_time() by (span.change)",
+            "step": "10m"
           }
         ],
         "fieldConfig": {
           "defaults": {
+            "displayName": "${__field.labels[\"span.change\"]}",
             "color": {
               "mode": "thresholds"
             },
@@ -153,91 +75,27 @@
               "steps": [
                 {
                   "value": null,
-                  "color": "#8a8a85"
+                  "color": "#2b2e34"
+                },
+                {
+                  "value": 1,
+                  "color": "#2a78d6"
                 }
               ]
             },
             "custom": {
-              "fillOpacity": 95,
+              "fillOpacity": 100,
               "lineWidth": 0
             }
           },
-          "overrides": [
-            {
-              "matcher": {
-                "id": "byType",
-                "options": "string"
-              },
-              "properties": [
-                {
-                  "id": "displayName",
-                  "value": "${__field.labels.change}"
-                },
-                {
-                  "id": "mappings",
-                  "value": [
-                    {
-                      "type": "value",
-                      "options": {
-                        "implement": {
-                          "text": "Writes",
-                          "color": "#2a78d6",
-                          "index": 0
-                        },
-                        "propose": {
-                          "text": "Plans",
-                          "color": "#9085e9",
-                          "index": 1
-                        },
-                        "fix": {
-                          "text": "Fixes",
-                          "color": "#c98500",
-                          "index": 2
-                        },
-                        "review": {
-                          "text": "Reviews",
-                          "color": "#1baf7a",
-                          "index": 3
-                        },
-                        "review-general": {
-                          "text": "Reviews",
-                          "color": "#1baf7a",
-                          "index": 4
-                        },
-                        "review-second-model": {
-                          "text": "Reviews",
-                          "color": "#1baf7a",
-                          "index": 5
-                        },
-                        "review-with-history": {
-                          "text": "Reviews",
-                          "color": "#1baf7a",
-                          "index": 6
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "id": "custom.hideFrom",
-                  "value": {
-                    "legend": false,
-                    "tooltip": false,
-                    "viz": false
-                  }
-                }
-              ]
-            }
-          ]
+          "overrides": []
         },
         "options": {
           "showValue": "never",
           "rowHeight": 0.7,
-          "mergeValues": false,
+          "mergeValues": true,
           "legend": {
-            "displayMode": "list",
-            "placement": "bottom",
-            "showLegend": true
+            "showLegend": false
           }
         }
       },
@@ -331,8 +189,8 @@
       {
         "id": 3,
         "type": "table",
-        "title": "Changes, the newest first",
-        "description": "Tap a change to see everything that happened to it. \"Worked\" adds up its steps, without the time it waited.",
+        "title": "How long it worked on each",
+        "description": "Tap a change to see everything that happened to it. This adds up its steps, without the time it waited.",
         "gridPos": {
           "x": 12,
           "y": 16,
@@ -351,72 +209,52 @@
               "uid": "grafanacloud-traces"
             },
             "queryType": "traceql",
-            "query": "{ resource.service.name = \"step\" } | select(span.change)",
-            "tableType": "spans",
-            "limit": 300,
-            "spss": 50
+            "query": "{ resource.service.name = \"step\" } | sum_over_time(span:duration) by (span.change, trace:id)",
+            "step": "10m"
           }
         ],
         "transformations": [
           {
-            "id": "calculateField",
+            "id": "reduce",
             "options": {
-              "alias": "s",
-              "mode": "binary",
-              "binary": {
-                "left": {
-                  "matcher": {
-                    "id": "byName",
-                    "options": "Duration"
-                  }
-                },
-                "operator": "/",
-                "right": {
-                  "fixed": "1000000000"
-                }
-              }
+              "reducers": [
+                "sum"
+              ],
+              "labelsToFields": true
             }
           },
           {
-            "id": "groupBy",
+            "id": "extractFields",
             "options": {
-              "fields": {
-                "change": {
-                  "operation": "groupby",
-                  "aggregations": []
-                },
-                "traceIdHidden": {
-                  "operation": "groupby",
-                  "aggregations": []
-                },
-                "s": {
-                  "operation": "aggregate",
-                  "aggregations": [
-                    "sum"
-                  ]
-                },
-                "Start time": {
-                  "operation": "aggregate",
-                  "aggregations": [
-                    "max"
-                  ]
-                }
-              }
+              "source": "trace:id",
+              "format": "regexp",
+              "regExp": "/(?<trace>[0-9a-f]+)/"
+            }
+          },
+          {
+            "id": "extractFields",
+            "options": {
+              "source": "span.change",
+              "format": "regexp",
+              "regExp": "/(?<Change>[^\"]+)/"
             }
           },
           {
             "id": "organize",
             "options": {
+              "excludeByName": {
+                "Field": true,
+                "trace:id": true,
+                "span.change": true,
+                "__name__": true
+              },
               "renameByName": {
-                "change": "Change",
-                "Start time (max)": "Last step",
-                "s (sum)": "Worked"
+                "Total": "Worked"
               },
               "indexByName": {
-                "change": 0,
-                "Start time (max)": 1,
-                "s (sum)": 2,
-                "traceIdHidden": 3
+                "Change": 0,
+                "Total": 1,
+                "trace": 2
               }
             }
           },
@@ -425,7 +263,7 @@
             "options": {
               "sort": [
                 {
-                  "field": "Last step",
+                  "field": "Change",
                   "desc": true
                 }
               ]
@@ -438,9 +276,13 @@
             {
               "matcher": {
                 "id": "byName",
-                "options": "traceIdHidden"
+                "options": "trace"
               },
               "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": true
+                },
                 {
                   "id": "custom.hideFrom",
                   "value": {
@@ -448,22 +290,6 @@
                     "tooltip": true,
                     "viz": true
                   }
-                }
-              ]
-            },
-            {
-              "matcher": {
-                "id": "byName",
-                "options": "Last step"
-              },
-              "properties": [
-                {
-                  "id": "unit",
-                  "value": "dateTimeFromNow"
-                },
-                {
-                  "id": "custom.width",
-                  "value": 115
                 }
               ]
             },
@@ -483,7 +309,7 @@
                 },
                 {
                   "id": "custom.width",
-                  "value": 85
+                  "value": 110
                 }
               ]
             },
@@ -494,15 +320,11 @@
               },
               "properties": [
                 {
-                  "id": "custom.minWidth",
-                  "value": 90
-                },
-                {
                   "id": "links",
                   "value": [
                     {
                       "title": "Show what happened to it",
-                      "url": "/d/change?${__url_time_range}&var-trace=${__data.fields[\"traceIdHidden\"]}"
+                      "url": "/d/change?${__url_time_range}&var-trace=${__data.fields.trace}"
                     }
                   ]
                 }
