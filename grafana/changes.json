@@ -86,7 +86,7 @@
           {
             "id": "renameByRegex",
             "options": {
-              "regex": "^.*service.*$",
+              "regex": "^(theme|.*service.*)$",
               "renamePattern": "No Theme"
             }
           },
