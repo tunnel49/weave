@@ -1,3 +1,5 @@
+Replaced by [0032](../0032-provisional-prefer-rust/adr.md), 2026-12-26.
+
 # Provisional: new code is Go, and pipeline scripts are Deno
 
 **Decided:** programs are written in Go. For script-like work in pipelines Deno (TypeScript) is preferred, but
