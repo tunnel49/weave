@@ -35,8 +35,6 @@ any other, but nobody has checked that it is the best one.
   a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch/adr.md)
 - **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
   its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
-- **Provisional. Writing specs, or choosing how changes are described:** OpenSpec stays for now, and no more is
-  tied to it than needed. [0013](0013-provisional-keep-openspec/adr.md)
 - **Proposing a change to a spec, approving one, or reading a proposal:** it is an artifact on its Task's issue,
   and only a text with a signed approval is built. [0031](0031-proposals-on-the-task/adr.md)
 - **Writing specs, or choosing how changes to them are described or checked:** our own format, for single
