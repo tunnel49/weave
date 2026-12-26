@@ -1,0 +1,63 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "change"
+  },
+  "spec": {
+    "title": "One change",
+    "time": {
+      "from": "now-24h",
+      "to": "now"
+    },
+    "refresh": "5m",
+    "schemaVersion": 41,
+    "panels": [
+      {
+        "id": 1,
+        "type": "traces",
+        "title": "From its first run to its pull request",
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 22
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "grafanacloud-traces"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "$trace"
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "title": "All changes",
+        "type": "link",
+        "url": "/d/changes",
+        "keepTime": true
+      }
+    ],
+    "templating": {
+      "list": [
+        {
+          "name": "trace",
+          "label": "Change (trace)",
+          "type": "textbox",
+          "query": "",
+          "hide": 2
+        }
+      ]
+    }
+  }
+}
