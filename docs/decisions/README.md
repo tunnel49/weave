@@ -20,6 +20,9 @@ any other, but nobody has checked that it is the best one.
   it. [0019](0019-governance-outside-the-repos/adr.md)
 - **Provisional. Choosing a language:** Go, and Deno for scripts in pipelines.
   [0017](0017-provisional-go-and-deno/adr.md)
+- **Calling a service, reading a setting, or writing a stand-in for a test:** the core has no configuration, adapters
+  decide nothing, and what stands in for the outside is kept apart from both.
+  [0026](0026-the-core-has-no-configuration/adr.md)
 - **Keeping dependencies up to date, or pinning a version by hand:** Renovate, run by ourselves.
   [0022](0022-renovate-for-dependencies/adr.md)
 - **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
