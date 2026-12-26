@@ -17,15 +17,16 @@ Deleted, they would be 8 rows and 474 lines.
 
 ## The trial
 [loom-e2e PR 69](https://github.com/tunnel49/loom-e2e/pull/69) went into a branch with no history in common with `main`.
-It is closed, and its branches are deleted.
+It is closed, and
+nothing was merged.
 
 - The pull request showed the proposal's 4 files and nothing else.
 - Its workflow laid the proposal over `main`'s specs and tried the merge. A proposal that fits
   [passed](https://github.com/tunnel49/loom-e2e/actions/runs/52000820257), and one that changes a requirement `main`
   doesn't have [failed](https://github.com/tunnel49/loom-e2e/actions/runs/52001040177).
 - `validate` alone passed the second one too. Only trying the merge caught it.
-- GitHub refuses a pull request from such a branch to `main`: "has no history in common with main". So one can't be merged
-  into `main` by mistake.
+- GitHub refuses a pull request from such a branch to `main`: "has no history in common with main". So it can't
+  reach `main` by mistake.
 - Not tried: the branch's rules, a build that starts from it, and the automatic removal.
 
 `environment` is already such a branch in loom and tackler ([0011](../0011-settings-on-environment-branch/adr.md)).

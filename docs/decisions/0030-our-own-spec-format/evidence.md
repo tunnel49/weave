@@ -19,13 +19,14 @@ the same commit. Blank lines weren't compared.
 | tackler | 361 | 331 | 30: 16 differ, 10 refused, 4 where the spec was deleted |
 
 - In 33 of loom's 121 and 75 of tackler's 331, the order of the requirements or the Purpose differed.
-- loom's one difference is a commit that archived two changes to the same requirement at once. The order in which they
-  are merged decides which one stays.
+- loom's one difference was corrected by hand ([PR 541](https://github.com/tunnel49/loom/pull/541)). The change had been
+  written before `main` got a newer text for the same requirement, and merging it would have put the old text back
+  without a word. So before each build, what a proposal changes is compared with `main`.
 - tackler's 30 weren't looked into one by one. One commit there can archive several changes that build on each other, and
   the script took them by name.
 
-So the merge itself is small, and the order matters. One build merges one proposal, so the order is then that of the
-pull requests on `main`. The first change to be built can use these past merges as its tests.
+So the merge itself is small, and what needs care is a proposal that has become out of date. The first change to be
+built can use these past merges as its tests.
 
 ## Why scenarios and not requirements
 OpenSpec's changed requirement repeats all its scenarios. In our archives, 567 requirements were changed so, and 1,034
@@ -78,12 +79,12 @@ Names can identify scenarios: of 1,766 in loom and tackler, one name is used twi
 | A listed sentence that the build didn't define | the build's own ci, which has only the real words |
 
 dialekt's words are plain text, and a spec can be checked against them without running a function
-([its proposal](https://github.com/tunnel49/loom/pull/766)). That is why a proposal can bring words that have no code yet.
-A person approves those words along with the scenarios.
+([its proposal](https://github.com/tunnel49/loom/pull/766)). That is why a proposal can bring words that have no code
+yet. A person approves those words along with the scenarios.
 
-The check runs three times: by the agent that writes the proposal, which can then correct it, on the proposal's pull
-request, before anyone reads it, and before the build, since `main` may have changed. The merge should never be the first
-to find a fault.
+The check runs three times. The agent that writes the proposal runs it and can correct what it finds. It runs on the
+proposal's pull request, before anyone reads it. And it runs before the build, since `main` may have changed. The merge
+should never be the first to find a fault.
 
 ## Changes in order
 Each is one small change, and no Task is filed before the record is approved. Those marked *by hand* touch workflows or

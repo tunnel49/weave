@@ -1,4 +1,4 @@
-Replaced by [0030](../0030-our-own-spec-format/adr.md).
+Replaced by [0030](../0030-our-own-spec-format/adr.md), 2026-12-26.
 
 # Provisional: OpenSpec stays for now
 
