@@ -65,9 +65,8 @@ Names can identify scenarios: of 1,766 in loom and tackler, one name is used twi
 - `MODIFIED Requirements` holds the requirement's new text and no scenarios. The scenarios stay as they are.
 - `RENAMED Scenarios` and `RENAMED Requirements` have OpenSpec's lines `FROM:` and `TO:`. There were 12 renames in our
   archives. Without them, a new name looks like one scenario removed and another added.
-- `MODIFIED Requirements` means something else here than in OpenSpec. So no file is read in both ways: OpenSpec's form
-  holds for what is on `main`, and ours for what is on the branch `proposals`
-  ([0031](../0031-proposals-on-their-own-branch/adr.md)).
+- `MODIFIED Requirements` means something else here than in OpenSpec. So no
+  file is read in both ways: a proposal in the new form says so, and what already waits on `main` is finished as it began.
 
 ## What the check finds, and when
 | Fault | Found by |
@@ -82,8 +81,8 @@ dialekt's words are plain text, and a spec can be checked against them without r
 ([its proposal](https://github.com/tunnel49/loom/pull/766)). That is why a proposal can bring words that have no code
 yet. A person approves those words along with the scenarios.
 
-The check runs three times. The agent that writes the proposal runs it and can correct what it finds. It runs on the
-proposal's pull request, before anyone reads it. And it runs before the build, since `main` may have changed. The merge
+The check runs three times. The agent that writes the proposal runs it and can correct what it finds. It runs again on
+the finished proposal, before anyone reads it. And it runs before the build, since `main` may have changed. The merge
 should never be the first to find a fault.
 
 ## Changes in order
@@ -93,14 +92,12 @@ Tackler, where the factory can't work.
 1. finalize merges a change into the specs with our own Go code, in OpenSpec's form. This ends `npm ci` there.
 2. A command in Go checks specs and changes. *By hand:* the ci of loom, loom-e2e and tackler runs it in place of
    `validate`. OpenSpec is then gone from every build.
-3. *By hand:* the branch `proposals`, its rules and its workflow, in loom-e2e first.
-4. The steps and the flow read a proposal from the branch at one commit, and from `main` when it is still there.
-5. The step `propose` runs the check itself, and opens its pull request into the branch.
-6. A build's pull request holds no file of its proposal. The flow removes the proposal from the branch after the merge.
-7. Proposals are written for single scenarios.
-8. The check reads the merged spec with dialekt, and takes the words that a proposal lists. This waits for
+3. The step `propose` runs the same check itself and corrects what it finds.
+4. Proposals are written for single scenarios.
+5. The check reads the merged spec with dialekt, and takes the words that a proposal lists. This waits for
    [loom#762](https://github.com/tunnel49/loom/issues/762).
-9. When the changes that wait on `main` are built, `openspec/changes/` goes from `main`, archive included, and so do
-   OpenSpec's skills.
+
+Where proposals wait, and what happens to the archive on `main`, is decided separately
+([loom#700](https://github.com/tunnel49/loom/issues/700)). These changes don't depend on it.
 
 Not tested: the form for scenarios, and the check with dialekt, which isn't built.
