@@ -10,8 +10,32 @@
       "from": "now-24h",
       "to": "now"
     },
-    "refresh": "5m",
+    "refresh": "1m",
     "schemaVersion": 41,
+    "timepicker": {
+      "quick_ranges": [
+        {
+          "from": "now-6h",
+          "to": "now",
+          "display": "Last 6 hours"
+        },
+        {
+          "from": "now-24h",
+          "to": "now",
+          "display": "Last 24 hours"
+        },
+        {
+          "from": "now-2d",
+          "to": "now",
+          "display": "Last 2 days"
+        },
+        {
+          "from": "now-7d",
+          "to": "now",
+          "display": "Last 7 days"
+        }
+      ]
+    },
     "panels": [
       {
         "id": 1,
