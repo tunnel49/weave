@@ -5,8 +5,10 @@ in production. The scaffold, what stands in for the outside in a test, holds no 
 layer between the two, there only so that the core can be plugged into either.
 
 **For your change**
-- The core reads no environment or settings and opens no connection. The program's start hands them in, and only that
-  differs in a test. Which repo or issue to work on is an argument.
+- The core reads no environment or settings and opens no connection. The program's start hands them in. Which repo or
+  issue to work on is an argument.
+- A scaffold's values differ, keys above all, but never so that they tell it from production. A test has a key too, just
+  another one. A missing value is an error, and never means "this is a test" or "this is production".
 - No branch is there only for a test.
 - An adapter decides nothing. What an answer means, paging, retries and giving up are the core's.
 - The scaffold behaves as the real service does, silence and late answers included. No adapter hides that.
