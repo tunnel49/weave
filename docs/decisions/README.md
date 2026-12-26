@@ -14,12 +14,17 @@ any other, but nobody has checked that it is the best one.
   and a repo adds only its checks. [0016](0016-merge-rules-for-the-organization/adr.md)
 - **Planning who writes some code, or cleaning up what exists:** the factory writes it. By hand only what lets the
   factory write more. [0024](0024-the-factory-writes-the-code/adr.md)
+- **Filing an issue, or writing an OpenSpec change:** it links to what it came from, so that every change leads back
+  to its idea. [0025](0025-every-change-leads-to-its-idea/adr.md)
 - **Designing a review, or something a person has to check:** people reading code is temporary, and checks take
   over. [0018](0018-reading-code-is-temporary/adr.md)
 - **Writing down a principle, or changing the audit:** governance is in Temple, and no repo's instructions quote
   it. [0019](0019-governance-outside-the-repos/adr.md)
 - **Provisional. Choosing a language:** Go, and Deno for scripts in pipelines.
   [0017](0017-provisional-go-and-deno/adr.md)
+- **Calling a service, reading a setting, or writing a stand-in for a test:** the core has no configuration, adapters
+  decide nothing, and what stands in for the outside is kept apart from both.
+  [0026](0026-the-core-has-no-configuration/adr.md)
 - **Keeping dependencies up to date, or pinning a version by hand:** Renovate, run by ourselves.
   [0022](0022-renovate-for-dependencies/adr.md)
 - **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
