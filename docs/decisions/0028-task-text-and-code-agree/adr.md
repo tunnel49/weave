@@ -21,8 +21,8 @@ was made, is then never told something else than what the code does.
 **The strongest case against:** none against the rule, only against how it is enforced. An AI check holds the merge, so
 while Claude or the audit is down, nothing merges where the audit is required.
 
-**Look again when** the audit being down has held up work that couldn't wait, or it often stops pull requests in which all three
-agree.
+**Look again when** the audit being down has held up work that couldn't wait, or it often stops pull requests in which
+all three agree.
 
 **Evidence:** 2026-12-26, [a pull request](https://github.com/tunnel49/weave/pull/60) merged with a change its text left
 out, and [a trial](https://github.com/tunnel49/loom/issues/771#issuecomment-8098910839) in which this rule stopped it.
