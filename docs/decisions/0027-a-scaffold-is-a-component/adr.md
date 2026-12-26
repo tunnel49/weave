@@ -12,8 +12,9 @@ and is right when it behaves as the real thing does.
 - Everything uses the latest scaffold.
 - A stand-in stays free of what belongs to its repo, names included.
 
-**Direction, not decided:** a scaffold has two parts. Repos share the stand-in once it is mature, and a thin part in each
-repo plugs it into that repo's core. Nothing moves for now.
+**Direction, not decided:** a scaffold has two parts. A stand-in that repos could share one day, and a thin part in each
+repo that plugs it into that repo's core. A shared component is slow to change, so first it has to prove itself in one
+repo, loom. Until then nothing is shared or prepared for sharing.
 
 **On trial:** agents that ask for what is missing ([loom#787](https://github.com/tunnel49/loom/issues/787)).
 
@@ -24,7 +25,7 @@ repo plugs it into that repo's core. Nothing moves for now.
 **The strongest case against:** a build that needs something new takes another round, and someone has to look after the
 scaffold.
 
-**Look again when** a repo needs what another's stand-in already does, or agents write small scaffolds of their own.
+**Look again when** the proof of concept in loom has held, or agents write small scaffolds of their own.
 
 **Evidence:** 2026-12-26, refusals tried on the real GitHub, and loom's stand-in compared with tackler's
 ([loom#786](https://github.com/tunnel49/loom/issues/786)).
