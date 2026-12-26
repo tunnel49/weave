@@ -1,18 +1,18 @@
 # No npm or npx, and what we fetch is pinned, a week old and boxed in
 
 **Decided:** nothing of ours runs `npm` or `npx`, for any purpose. We avoid Node and Python. The reason is the
-supply chain: one taken-over package must not reach our code or our keys. So the same questions go for whatever
-a build fetches, with any tool.
+supply chain: one taken-over package must not reach our code or our keys, and npm's and Python's tools tend to bring
+large graphs of them. So the same questions go for whatever a build fetches, with any tool.
 
 **For your change**, answer these about each new thing it fetches:
-- How many packages and publishers do we trust with it? Fewer is better; one signed program is best.
+- How large is its graph: how many packages, from how many publishers? One signed program is best.
 - Is all of it pinned by hash, down to the last package?
 - Can it run something when it is installed? It must not.
 - Does a new version wait 7 days? One that fixes a security hole may skip that, named by its version.
 - What can it reach when it runs? No secrets, network or writing beyond its task.
 
-Look for a program of its own first, then a Go module. Run an npm package under Deno, with a lock file and only the
-permissions it needs. Where Deno can't, use pnpm in a container, with a frozen lock file, `minimumReleaseAge: 10080`,
+Look for a program of its own first, then a Go module. Deno is for scripts on its standard library, not a way to npm
+packages. An npm package that we can't replace yet runs under Deno, with a lock file and only the permissions it needs. Where Deno can't, use pnpm in a container, with a frozen lock file, `minimumReleaseAge: 10080`,
 `minimumReleaseAgeStrict: true`, `minimumReleaseAgeIgnoreMissingTime: false`, `trustPolicy: no-downgrade` and no
 `allowBuilds`.
 
@@ -21,7 +21,8 @@ permissions it needs. Where Deno can't, use pnpm in a container, with a frozen l
 - pnpm first: it checks more at install, but needs Node, which can reach all that the job can.
 
 **The strongest case against:** Deno and pnpm fetch the same packages from the same registry. A bad version that
-nobody notices for 7 days gets through. Only fewer packages help against that.
+nobody notices for 7 days gets through. Only a smaller graph helps against that. OpenSpec brings 65 packages, so doing
+its two commands that we use in Go is the later step, and a decision of its own.
 
 **Look again when** a tool we need runs under neither, or OpenSpec is replaced
 ([0013](../0013-provisional-keep-openspec/adr.md)).
