@@ -9,7 +9,11 @@ specification and tests of its own. It is right when it behaves as the real thin
 - A change to a scaffold that the real thing confirms needs no person's approval beforehand. What can't be confirmed is
   marked in the pull request. How it is merged stays the same.
 - What a scaffold has no scenario for, it refuses.
-- Everything uses the latest scaffold. It gets no versions of its own.
+- Everything uses the latest scaffold.
+
+**Direction, not decided yet:** a scaffold has two parts. The stand-in for the real thing knows nothing of any repo, so
+repos can share it once it is mature. A thin part in each repo starts that repo's core and plugs the stand-in in. Nothing
+moves for now. Until then, keep a stand-in free of what belongs to its repo, names included.
 
 **On trial:** the agent that asks for what is missing ([loom#787](https://github.com/tunnel49/loom/issues/787)). The
 first requests are met by hand.
@@ -23,7 +27,8 @@ first requests are met by hand.
 **The strongest case against:** a build that needs something new takes another round, and someone has to look after the
 scaffold.
 
-**Look again when** the requests are unclear, or agents write small scaffolds of their own inside their tests.
+**Look again when** a repo needs what another repo's stand-in already does. Also when the requests are unclear, or agents write small scaffolds of their own inside their tests.
 
 **Evidence:** 2026-12-26, [loom#786](https://github.com/tunnel49/loom/issues/786). Unknown commits, missing files and
-other refusals were tried on the real GitHub. Failures such as an error 500 can't be had on demand.
+other refusals were tried on the real GitHub. Failures such as an error 500 can't be had on demand. loom's and
+tackler's stand-ins for GitHub were compared: they share two requests, and answer one of them differently.
