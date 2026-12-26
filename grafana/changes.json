@@ -41,7 +41,7 @@
         "id": 1,
         "type": "state-timeline",
         "title": "What the factory worked on",
-        "description": "A row for each change, a bar where an agent started a step for it.",
+        "description": "A row for each change, a bar for each step an agent ran on it. Start and length are rounded down to whole minutes, so a step under a minute has no bar.",
         "gridPos": {
           "x": 0,
           "y": 0,
@@ -60,13 +60,12 @@
               "uid": "grafanacloud-traces"
             },
             "queryType": "traceql",
-            "query": "{ resource.service.name = \"step\" } | max_over_time(span:duration) by (span.change)",
-            "step": "10m"
+            "query": "{ resource.service.name = \"step\" } | max_over_time(span:duration) by (span.change, name, span:id)",
+            "step": "1m"
           }
         ],
         "fieldConfig": {
           "defaults": {
-            "displayName": "${__field.labels[\"span.change\"]}",
             "color": {
               "mode": "thresholds"
             },
@@ -75,26 +74,258 @@
               "steps": [
                 {
                   "value": null,
-                  "color": "#2a78d6"
+                  "color": "#8a8a85"
                 }
               ]
             },
             "custom": {
-              "fillOpacity": 100,
-              "lineWidth": 0,
-              "insertNulls": 660000
+              "fillOpacity": 95,
+              "lineWidth": 0
             }
           },
-          "overrides": []
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byType",
+                "options": "string"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "${__field.labels.change}"
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "implement": {
+                          "text": "Writes",
+                          "color": "#2a78d6",
+                          "index": 0
+                        },
+                        "propose": {
+                          "text": "Plans",
+                          "color": "#9085e9",
+                          "index": 1
+                        },
+                        "fix": {
+                          "text": "Fixes",
+                          "color": "#c98500",
+                          "index": 2
+                        },
+                        "review": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 3
+                        },
+                        "review-general": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 4
+                        },
+                        "review-second-model": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 5
+                        },
+                        "review-with-history": {
+                          "text": "Reviews",
+                          "color": "#1baf7a",
+                          "index": 6
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "custom.hideFrom",
+                  "value": {
+                    "legend": false,
+                    "tooltip": false,
+                    "viz": false
+                  }
+                }
+              ]
+            }
+          ]
         },
         "options": {
           "showValue": "never",
           "rowHeight": 0.7,
-          "mergeValues": true,
+          "mergeValues": false,
           "legend": {
-            "showLegend": false
+            "displayMode": "list",
+            "placement": "bottom",
+            "showLegend": true
           }
-        }
+        },
+        "transformations": [
+          {
+            "id": "labelsToFields",
+            "options": {}
+          },
+          {
+            "id": "merge",
+            "options": {}
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "seconds",
+              "mode": "reduceRow",
+              "reduce": {
+                "reducer": "sum"
+              }
+            }
+          },
+          {
+            "id": "extractFields",
+            "options": {
+              "source": "span.change",
+              "format": "regexp",
+              "regExp": "/(?<change>[^\"]+)/"
+            }
+          },
+          {
+            "id": "extractFields",
+            "options": {
+              "source": "name",
+              "format": "regexp",
+              "regExp": "/(?<Name>[^\"]+)/"
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "minutes",
+              "mode": "binary",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "seconds"
+                  }
+                },
+                "operator": "/",
+                "right": {
+                  "fixed": "60"
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "whole",
+              "mode": "unary",
+              "unary": {
+                "operator": "floor",
+                "fieldName": "minutes"
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "ms",
+              "mode": "binary",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "whole"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "fixed": "60000"
+                }
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "end",
+              "mode": "binary",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "time"
+                  }
+                },
+                "operator": "+",
+                "right": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "ms"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "id": "convertFieldType",
+            "options": {
+              "conversions": [
+                {
+                  "targetField": "end",
+                  "destinationType": "time"
+                }
+              ]
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "names": [
+                  "time",
+                  "end",
+                  "Name",
+                  "change"
+                ]
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "time",
+                  "desc": true
+                }
+              ]
+            }
+          },
+          {
+            "id": "partitionByValues",
+            "options": {
+              "fields": [
+                "change"
+              ],
+              "keepFields": false,
+              "naming": {
+                "asLabels": true
+              }
+            }
+          },
+          {
+            "id": "sortBy",
+            "options": {
+              "sort": [
+                {
+                  "field": "time",
+                  "desc": false
+                }
+              ]
+            }
+          }
+        ]
       },
       {
         "id": 2,
