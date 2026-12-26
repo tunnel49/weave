@@ -37,6 +37,8 @@ any other, but nobody has checked that it is the best one.
   its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
 - **Provisional. Writing specs, or choosing how changes are described:** OpenSpec stays for now, and no more is
   tied to it than needed. [0013](0013-provisional-keep-openspec/adr.md)
+- **Proposing a change to a spec, approving one, or reading a proposal:** it is an artifact on its Task's issue,
+  and only a text with a signed approval is built. [0031](0031-proposals-on-the-task/adr.md)
 - **Placing something on Google Cloud, or picking a zone:** what isn't redundant is kept together, in
   `europe-west3`, where Temporal is. [0014](0014-one-region-europe-west3/adr.md)
 
