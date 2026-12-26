@@ -65,6 +65,9 @@ Names can identify scenarios: of 1,766 in loom and tackler, one name is used twi
 - `MODIFIED Requirements` holds the requirement's new text and no scenarios. The scenarios stay as they are.
 - `RENAMED Scenarios` and `RENAMED Requirements` have OpenSpec's lines `FROM:` and `TO:`. There were 12 renames in our
   archives. Without them, a new name looks like one scenario removed and another added.
+- `MODIFIED Purpose` holds the spec's whole new purpose. The list `Uses:` of the vocabularies that a spec takes its
+  sentences from stands there, so a proposal can add one or move to another version. OpenSpec passes over such a change
+  without a warning. A new spec brings its `Purpose` as today.
 - `MODIFIED Requirements` means something else here than in OpenSpec. So no
   file is read in both ways: a proposal in the new form says so, and what already waits on `main` is finished as it began.
 
@@ -72,6 +75,7 @@ Names can identify scenarios: of 1,766 in loom and tackler, one name is used twi
 | Fault | Found by |
 |---|---|
 | A changed, removed or renamed scenario that `main` doesn't have, or an added one that it has | the merge, in memory |
+| A vocabulary under `Uses:` that isn't there in that version | dialekt reading the merged spec, its purpose included |
 | A line that isn't a step, or a scenario without a check | dialekt reading the merged spec |
 | A sentence that nobody has defined, and that the proposal doesn't list | dialekt, with `main`'s words and the listed ones |
 | A listed sentence that can be read as one that exists | dialekt's check for clashes |
