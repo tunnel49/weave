@@ -30,4 +30,5 @@ from `main` itself, so a merge changes the dashboard. They show the traces that 
 Grafana's addresses is its `metadata.name`.
 
 The repo is public. Changes follow
-[loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md).
+[loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md). The check `pr-title` fails a pull
+request that closes no issue, unless its title starts with `chore` or `docs`.
