@@ -19,10 +19,9 @@ approves a change, or later reads why it was made, is then never told something 
   ([tackler#261](https://github.com/tunnel49/tackler/issues/261)).
 - Leaving it to our reviewers: they ask what will break, and don't see the text.
 
-**The strongest case against:** none against the rule. Enforcing it means that nothing merges while Claude or the audit
-is down.
+**The strongest case against:** none.
 
-**Look again when** that has held up urgent work, or the audit often stops pull requests in which all three agree.
+**Look again when** the audit often stops pull requests in which all three agree.
 
 **Evidence:** [weave PR 60](https://github.com/tunnel49/weave/pull/60) was merged with a needed change that its text
 didn't tell. In [a small trial](https://github.com/tunnel49/loom/issues/771#issuecomment-8098910839) the rule stopped it
