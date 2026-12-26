@@ -24,6 +24,7 @@ up to date.
 
 **Look again when** dialekt is in use, or verification and mutation testing turn out to give us little.
 
-**Evidence:** 2026-12-26. We have no program in Rust yet, only a small trial reader for dialekt, written in both
-languages. Verification and mutation testing aren't shown to work on our code yet, and the factory's image has no Rust.
-That agents write all of these languages well is our judgement, not something we have measured. It couldn't wait, because dialekt has to be started in some language.
+**Evidence:** 2026-12-26. We have no program in Rust yet, only a small trial reader for dialekt, written in Go
+and Rust. Verification and mutation testing aren't shown to work on our code yet, and the factory's image has no Rust.
+That agents write all of these languages well is our judgement, not something we have measured. It couldn't wait,
+because dialekt has to be started in some language.
