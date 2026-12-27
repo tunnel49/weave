@@ -1,9 +1,9 @@
-# Provisional: Goals, Themes and ideas get a GitHub Project of their own
+# Provisional: Goals, Themes and Ideas get a GitHub Project of their own
 
 **Decided:** the Project Weave holds the work: Proposals, Stories, Bugs and Tasks. A second one, Direction, holds
 where the work is heading: Goals, Themes and Captures. Each Project declares the issue types it holds.
 
-**For your change**
+**For your Change**
 - An open issue is on the one Project that holds its type. When its type changes, it moves.
 - Build this in Tackler, which is taking over the Projects
   ([tackler#168](https://github.com/tunnel49/tackler/issues/168)), and not in loom's planning script.

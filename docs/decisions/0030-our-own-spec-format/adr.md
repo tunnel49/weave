@@ -4,7 +4,7 @@
 `openspec/specs/`. We borrow OpenSpec's way of saying what a proposal adds, changes and removes, but for single
 scenarios. [evidence.md](evidence.md) shows the form.
 
-**For your change**
+**For your Change**
 - A proposal holds only the scenarios that differ. A scenario's name is unique in its spec, and identifies it.
 - One piece of Go code merges a proposal into the specs, and no AI takes part. The check runs that same code on
   `main`'s current specs, in memory, and reads the result with [dialekt](https://github.com/tunnel49/loom/pull/766). A
@@ -12,7 +12,7 @@ scenarios. [evidence.md](evidence.md) shows the form.
 - The check runs while the proposal is written, before a person reads it, and again before the build.
 - Where a proposal waits is a decision of its own. Until that is made, it is approved on `main` as today.
 - A sentence that dialekt doesn't know yet is listed in the proposal, and the build defines it.
-- Until the new code is in use, write changes as the repo's `openspec/config.yaml` says.
+- Until the new code is in use, write Changes as the repo's `openspec/config.yaml` says.
 
 **Turned down**
 - Working around OpenSpec: it has no background, compares whole requirements, and its merge gets only bug fixes.

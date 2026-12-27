@@ -4,7 +4,7 @@
 approval, squash merges, linear history, conversations resolved, no deletion or force push. Release tags can't
 be moved or deleted. Nobody has a standing way past these rules.
 
-**For your change**
+**For your Change**
 - A new repo is protected from the start. Don't repeat these rules in it.
 - A repo's own ruleset holds only what it needs on top, mainly its required checks. It is set in Tackler's
   `config/github/rulesets.yaml`.

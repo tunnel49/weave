@@ -1,10 +1,10 @@
-# The rules a change is checked by are kept outside the repo, in Temple
+# The rules a Change is checked by are kept outside the repo, in Temple
 
 **Decided:** governance has a repo of its own, [temple](https://github.com/tunnel49/temple). A required check,
 `audit`, holds pull requests to `main` against it. A repo's instructions to agents follow the rules but don't
 quote them. Temple is public.
 
-**For your change**
+**For your Change**
 - Don't copy governance into `FACTORY.md`, `CLAUDE.md`, a prompt or a skill. Write the instruction that follows
   from it.
 - A factory agent isn't given temple to read. Its sandbox sees to that, not the repo's visibility.
