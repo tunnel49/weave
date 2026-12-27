@@ -4,14 +4,14 @@
 by letting a waiting workflow run go on. That run signs the exact text, and the build refuses any text without such a
 signature.
 
-**For your change**
+**For your Change**
 - A run checks the text against `main`, shows it, and waits in an environment where only a person can approve.
 - Once approved, it signs with GitHub's attestations, so nobody holds a key. The signed statement names the repo, the
   issue, the approver and the commit of `main`, and holds the text.
 - The build starts only if the signature is from that workflow on loom's `main`, and is for this text, repo and issue. An
   edit needs a new approval.
 - The build's pull request links the Task and the approving run. It shows the specs' own changes and the code.
-- Until this is in use, a change is approved on `main` as before.
+- Until this is in use, a Change is approved on `main` as before.
 
 **Turned down**
 - A shared branch for proposals: a second place with rules of its own, and an App that merges there to clean up.

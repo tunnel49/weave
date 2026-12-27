@@ -3,7 +3,7 @@
 **Decided:** a workflow's secret lives in Google Secret Manager. The job reads
 it through its Google sign-in, so GitHub stores neither the secret nor a key to it.
 
-**For your change**
+**For your Change**
 - First look for a way to need no secret: sign in with the job's own identity, as with Google, and as
   GitHub Apps now allow.
 - Tackler declares the secret and which jobs may read it: one GitHub environment, on `main` only. The value
