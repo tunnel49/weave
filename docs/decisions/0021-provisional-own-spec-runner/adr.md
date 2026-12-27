@@ -1,6 +1,6 @@
 # Provisional: specs run as tests with a small runner of our own
 
-**The requirement:** a specification that a person can read and a program can run, and that captures behaviour
+**The requirement:** a specification that a person can read and a program can run, and that captures Behaviour
 rather than details. Gherkin's steps, and any alternative to them, are measured against this.
 
 **Decided:** scenarios are written as GIVEN, WHEN and THEN steps and run straight from `spec.md` by `go test`,

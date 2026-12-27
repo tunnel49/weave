@@ -27,7 +27,7 @@ any other, but nobody has checked that it is the best one.
   [0022](0022-renovate-for-dependencies/adr.md)
 - **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
   catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
-- **Provisional. Testing behaviour:** scenarios run straight from the spec, with a small runner of our own.
+- **Provisional. Testing Behaviour:** scenarios run straight from the spec, with a small runner of our own.
   [0021](0021-provisional-own-spec-runner/adr.md)
 - **Provisional. Changing which issues are on which GitHub Project:** Goals, Themes and Ideas get one of their
   own. [0023](0023-provisional-project-for-direction/adr.md)
