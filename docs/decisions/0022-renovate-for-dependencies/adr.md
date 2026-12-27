@@ -4,7 +4,7 @@
 our own Actions with a GitHub App of its own. It isn't built yet
 ([loom#174](https://github.com/tunnel49/loom/issues/174)).
 
-**For your change**
+**For your Change**
 - Don't turn on Dependabot's version updates in a repo.
 - A version pinned by hand, with its checksum, is written so that a pattern can find both.
 - It opens pull requests and merges none.
