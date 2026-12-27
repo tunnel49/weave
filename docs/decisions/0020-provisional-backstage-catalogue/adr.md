@@ -3,7 +3,7 @@
 **Decided:** what a repo consists of is described in Backstage's own format, without additions to its layout: a
 `catalog-info.yaml` in the root that points to `catalog/`, with one file per entity. For now it is files only.
 
-**For your change**
+**For your Change**
 - A new service, App or cloud resource gets its entity in the same pull request, in a repo that has a
   catalogue.
 - Describe what is there, not what is planned.

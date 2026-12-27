@@ -1,11 +1,11 @@
 # The factory writes the code
 
-**Decided:** code in every repo is written by the factory, from an approved change. Code is written by hand only
+**Decided:** code in every repo is written by the factory, from an approved Change. Code is written by hand only
 when it lets the factory write more. In the end the factory has also rewritten everything written before it.
 
-**For your change**
-- Design it so that the factory can build it: one small change, whose tasks its agent can do in the sandbox.
-- If the factory can't build it yet, first make the change that lets it, and write by hand only what is still
+**For your Change**
+- Design it so that the factory can build it: one small Change, whose tasks its agent can do in the sandbox.
+- If the factory can't build it yet, first make the Change that lets it, and write by hand only what is still
   left.
 - Still written by hand: workflow files ([loom#462](https://github.com/tunnel49/loom/issues/462)) and Tackler's
   OpenTofu.

@@ -3,7 +3,7 @@
 **Decided:** a setting that belongs to one organization or environment lives
 in a file on the orphan branch `environment`, not in a GitHub variable and not on `main`.
 
-**For your change**
+**For your Change**
 - One environment: `environment`. Several: `environment/<name>`. Git can't hold both in one repo.
 - The branch holds settings and a readme, no code. It is public, so no secrets.
 - Code names only the branch and the file, so another organization can use it unchanged.
