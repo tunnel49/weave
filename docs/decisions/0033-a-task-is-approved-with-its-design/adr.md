@@ -14,12 +14,15 @@ takes its input from that copy, never from the issue.
 
 **Turned down**
 - Refusing a Task that was edited after its approval: a ticked box would cost an approval.
+- Leaving boxes and links out of the signature: smaller, and a real edit takes the approval back by itself. But a link can
+  carry meaning, and the text could still change halfway through a build.
 - Approving the design alone: the Task's text could change, and nobody would notice.
 - What [0031](../0031-proposals-on-the-task/adr.md) turned down.
 
 **The strongest case against:** the issue can say something else than what gets built. And nobody can comment on a design's
 lines, as on a pull request.
 
-**Look again when** something was built that the issue no longer asked for, or unclear comments cost a design several rounds.
+**Look again when** something was built that the issue no longer asked for: leave boxes and links out then. Or when unclear
+comments cost a design several rounds.
 
 **Evidence:** 2026-12-27, [a trial on loom-e2e](evidence.md). A person's approval wasn't tried.
