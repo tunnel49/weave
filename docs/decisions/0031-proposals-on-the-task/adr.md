@@ -1,6 +1,6 @@
-# A proposed spec lives on its Task's issue, and is built only with a signed approval
+Replaced by [0033](../0033-a-task-is-approved-with-its-design/adr.md), 2026-12-27.
 
-The approval covers the Task's title and text too: [0033](../0033-a-task-is-approved-with-its-design/adr.md).
+# A proposed spec lives on its Task's issue, and is built only with a signed approval
 
 **Decided:** a proposal is one artifact on its Task's issue, and `main` has only the current specs. A person approves it
 by letting a waiting workflow run go on. That run signs the exact text, and the build refuses any text without such a

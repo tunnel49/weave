@@ -1,34 +1,46 @@
-# Evidence: one approval for a Task and its design
+# Evidence: the signed copy of a Task and its design
 
-2026-12-27. A Task comes out of a Story and is discussed and corrected until a person approves it. The code comes out of
-the Task, and doesn't change it. So there is one point between the two, and what is approved there is all that the code
-starts from.
+2026-12-27. It builds on [the evidence of 0031](../0031-proposals-on-the-task/evidence.md), which holds but for what is here.
 
-## What was tried, and what wasn't
-[The trial of 0031](../0031-proposals-on-the-task/evidence.md) signed a proposal's text and refused an edited one. The
-same way of signing takes any text. Not tried: a text that holds the Task's title and text too, and a person's approval.
+## Where the copy is
+In the signed statement itself, which GitHub keeps with the repo. 0031 filed it under the hash of the text, so a build could
+find it only with exactly that text, and any edit on the issue hid it. Filed under the Task's address, such as
+`tunnel49/loom#839`, it is found whatever the issue says now.
+
+## What was tried
+[A run on loom-e2e](https://github.com/tunnel49/loom-e2e/actions/runs/52074449845) signed two copies for one Task, the second
+with a design of 163,631 characters. Our longest had 158,518. Then a job that can't read issues looked for them:
+
+| Question | Seen |
+|---|---|
+| Does `gh attestation verify` find a copy by the address alone? | Yes, both, each with the time it was signed |
+| Is the newest one whole? | Yes, title, text and design |
+| What about a Task that nobody approved? | Refused |
+
+**Not tried:** a person's approval, and the comment on the Task.
 
 ## What changes in the steps of 0031
 The numbers are those of [How it goes](../0031-proposals-on-the-task/evidence.md#how-it-goes).
 
 | Step | Then |
 |---|---|
-| 1, 2 | As they are. The proposal is written from the Task's text, so an edit of the text sends it back here |
-| 3 | The run reads the Task's title and text together with the proposal, and shows all three |
-| 4 | The person approves all, or rejects and comments. A comment can have the Task's text corrected, and not only the proposal |
-| 5 | The run signs one text, made of the three |
-| 6 | The build makes that text again from the issue, and checks the signature against it |
+| 1, 2 | As they are |
+| 3 | The run reads and shows the Task's title and text too |
+| 4 | A comment can have the Task's text corrected, and not only the design |
+| 5 | The run signs the copy under the Task's address, comments on the Task, and starts the build |
+| 6 | The build reads the newest copy and nothing of the issue's text. It still compares the scenarios with `main` |
 | 7 | As it is |
 
-The signed statement holds all of it, so what was approved can still be read after a later edit.
+**Taking an approval back** isn't done by editing the issue, since an older copy stays valid. The Task is closed, or something
+else is approved. So the build also looks whether the Task is open.
 
-**What reads the proposal** in loom reads the Task beside it: `build/task.go` before a build, and `internal/prepare` when it
-lays out what the agent sees. The agent that builds still gets the proposal and not the Task's text.
+**When the issue has moved on:** an edit of the title or text starts a workflow, which compares them with the copy and
+updates the comment. Ticked boxes don't count as a difference. An edit of the design starts nothing, so that is compared
+when a build or a new approval starts.
 
-## What else it touches
-- **Edits by programs.** Nothing in loom's flows may edit an approved Task. Labels, fields, the board and comments aren't
-  signed, so they stay free.
-- **Who wrote the issue last.** Today a step takes only an issue that someone with Write was the last to write
-  ([loom/ADR-0007](https://github.com/tunnel49/loom/blob/main/docs/decisions/0007-operators-role/adr.md)). A session has
-  Write too, so that is no person's approval. For the build, this approval could take that rule's place. The steps before
-  it still need a rule. That is a change to loom's record, and isn't decided here.
+**In loom,** `build/task.go` and `internal/prepare` read the copy in place of the issue, and every step of one build gets the
+same copy.
+
+**Who wrote the issue last** then no longer matters for the build. Today a step takes only an issue that someone with Write was
+the last to write ([loom/ADR-0007](https://github.com/tunnel49/loom/blob/main/docs/decisions/0007-operators-role/adr.md)). The steps
+before the approval still need a rule. That is a change to loom's record, and isn't decided here.
