@@ -1,12 +1,12 @@
 # Provisional: specs run as tests with a small runner of our own
 
-**The requirement:** a specification that a person can read and a program can run, and that captures behaviour
+**The requirement:** a specification that a person can read and a program can run, and that captures Behaviour
 rather than details. Gherkin's steps, and any alternative to them, are measured against this.
 
 **Decided:** scenarios are written as GIVEN, WHEN and THEN steps and run straight from `spec.md` by `go test`,
 with our own runner. Its first version runs its own spec.
 
-**For your change**
+**For your Change**
 - The spec is the test's source. Don't write its scenarios a second time in another file.
 - Reuse the steps that exist before you add one, since people review the steps as a language.
 - The runner is in loom's `internal/specrun`, with a copy in Tackler. It moves to a repo of its own

@@ -4,7 +4,7 @@
 in loom and Tackler. Scripts in pipelines are still Deno. Using several languages pays: agents write all of them well,
 so each program gets the one that suits it. This replaces [0017](../0017-provisional-go-and-deno/adr.md).
 
-**For your change**
+**For your Change**
 - A new program in a repo of its own is in Rust, unless another language clearly suits it better. The first is
   [dialekt](https://github.com/tunnel49/dialekt).
 - New code in loom and Tackler is in Go, like the code around it.

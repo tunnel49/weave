@@ -5,7 +5,7 @@ Replaced by [0032](../0032-provisional-prefer-rust/adr.md), 2026-12-26.
 **Decided:** programs are written in Go. For script-like work in pipelines Deno (TypeScript) is preferred, but
 not required. Nothing new is written in Python or bash.
 
-**For your change**
+**For your Change**
 - Use Go unless it is a script around other tools. Then use Deno.
 - Python and bash that are left stay until they are replaced. Loom's tests of its setup scripts come first
   ([loom#213](https://github.com/tunnel49/loom/issues/213)).
@@ -20,4 +20,4 @@ not required. Nothing new is written in Python or bash.
 Go or Deno.
 
 **Evidence:** 2026-12-11 to 2026-12-22. None: the languages weren't compared, and there is no Deno code yet. It
-couldn't wait, because every change has to be written in something.
+couldn't wait, because every Change has to be written in something.

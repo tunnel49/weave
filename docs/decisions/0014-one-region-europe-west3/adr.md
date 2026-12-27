@@ -4,13 +4,13 @@
 Cloud that is the region `europe-west3` (Frankfurt), because Temporal's namespace is there. It is the only
 Google region in Europe that Temporal Cloud offers.
 
-**For your change**
+**For your Change**
 - Give something new its place in `europe-west3`.
 - If it has to pick a zone, such as a virtual machine or a disk, use the same zone as what it works with.
   Spreading single parts over zones makes nothing redundant: each zone is one more that can stop the whole.
 - What belongs to something that exists goes beside it, such as a key in an existing key ring.
 - Tackler's defaults still say `europe-north1`, so name the region yourself.
-- Don't move what is elsewhere as part of another change. [What is where today](evidence.md).
+- Don't move what is elsewhere as part of another Change. [What is where today](evidence.md).
 
 **Turned down**
 - `europe-north1` (Finland), where most of what we have is: Temporal isn't there, so work would depend on
