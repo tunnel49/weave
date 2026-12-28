@@ -1,0 +1,15 @@
+# Checks that a pull request's title and description follow loom's conventions, and that it closes a Task (loom's
+# pr-title.yaml says which kinds need none).
+name: "Check · PR title"
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  pull-requests: read
+  issues: read
+
+jobs:
+  pr-title:
+    uses: tunnel49/loom/.github/workflows/pr-title.yaml@main
