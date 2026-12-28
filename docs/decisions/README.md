@@ -1,7 +1,7 @@
 # Decisions for every repo
 
-Read this list when you design a change, in any repo, before you choose anything. Each line says when a
-decision applies and what it is. Open a record when its line fits your change. The repo you are changing
+Read this list when you design a Change, in any repo, before you choose anything. Each line says when a
+decision applies and what it is. Open a record when its line fits your Change. The repo you are changing
 has its own list too: [loom](https://github.com/tunnel49/loom/tree/main/docs/decisions),
 [tackler](https://github.com/tunnel49/tackler/tree/main/docs/decisions).
 
@@ -12,8 +12,10 @@ any other, but nobody has checked that it is the best one.
   machine user with Write and no more. [0015](0015-sessions-have-their-own-account/adr.md)
 - **Protecting a branch, or giving someone a way past a rule:** the organization's rulesets protect every repo,
   and a repo adds only its checks. [0016](0016-merge-rules-for-the-organization/adr.md)
-- **Filing an issue, or writing an OpenSpec change:** it links to what it came from, so that every change leads back
-  to its idea. [0025](0025-every-change-leads-to-its-idea/adr.md)
+- **Planning who writes some code, or cleaning up what exists:** the factory writes it. By hand only what lets the
+  factory write more. [0024](0024-the-factory-writes-the-code/adr.md)
+- **Filing an issue, or writing an OpenSpec Change:** it links to what it came from, so that every Change leads back
+  to its Idea. [0025](0025-every-change-leads-to-its-idea/adr.md)
 - **Designing a review, or something a person has to check:** people reading code is temporary, and checks take
   over. [0018](0018-reading-code-is-temporary/adr.md)
 - **Writing down a principle, or changing the audit:** governance is in Temple, and no repo's instructions quote
@@ -27,21 +29,23 @@ any other, but nobody has checked that it is the best one.
   [0022](0022-renovate-for-dependencies/adr.md)
 - **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
   catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
-- **Provisional. Testing behaviour:** scenarios run straight from the spec, with a small runner of our own.
+- **Provisional. Testing Behaviour:** scenarios run straight from the spec, with a small runner of our own.
   [0021](0021-provisional-own-spec-runner/adr.md)
-- **Provisional. Changing which issues are on which GitHub Project:** Goals, Themes and ideas get one of their
+- **Provisional. Changing which issues are on which GitHub Project:** Goals, Themes and Ideas get one of their
   own. [0023](0023-provisional-project-for-direction/adr.md)
 - **Adding a setting that differs between organizations or environments, or a GitHub variable:** it goes in
   a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch/adr.md)
 - **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
   its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
-- **Provisional. Writing specs, or choosing how changes are described:** OpenSpec stays for now, and no more is
-  tied to it than needed. [0013](0013-provisional-keep-openspec/adr.md)
+- **Proposing a change to a spec, approving one, or reading a proposal:** it is an artifact on its Task's issue,
+  and only a text with a signed approval is built. [0031](0031-proposals-on-the-task/adr.md)
+- **Writing specs, or choosing how changes to them are described or checked:** our own format, for single
+  scenarios, with our own check and merge in place of OpenSpec. [0030](0030-our-own-spec-format/adr.md)
 - **Placing something on Google Cloud, or picking a zone:** what isn't redundant is kept together, in
   `europe-west3`, where Temporal is. [0014](0014-one-region-europe-west3/adr.md)
 
 ## Writing a record
-A record is for a choice that a later change would otherwise have to make again. That includes a "no".
+A record is for a choice that a later Change would otherwise have to make again. That includes a "no".
 It holds one decision, so that it can be replaced alone, in about 200 words at most:
 
 ```markdown
@@ -49,8 +53,8 @@ It holds one decision, so that it can be replaced alone, in about 200 words at m
 
 **Decided:** <what holds from now on>
 
-**For your change**
-- <what someone designing a change has to do or leave alone>
+**For your Change**
+- <what someone designing a Change has to do or leave alone>
 
 **Turned down**
 - <option>: <the reason, in a line>

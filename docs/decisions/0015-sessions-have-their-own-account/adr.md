@@ -4,7 +4,7 @@
 only a person should do, such as approving or starting an Apply, is done from a person's own account, and no
 agent, tool or stored token has access to that.
 
-**For your change**
+**For your Change**
 - Don't give the machine user Admin, Maintain, an organization role or a place on a ruleset's bypass list.
 - Don't build a rule on who wrote a pull request. Every pull request needs its approval in the same way.
 - A workflow or a factory agent acts as a GitHub App, not as the machine user.
