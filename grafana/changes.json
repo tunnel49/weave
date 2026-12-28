@@ -529,7 +529,7 @@
         "id": 3,
         "type": "table",
         "title": "How long it worked on each",
-        "description": "Tap a change to see everything that happened to it. This adds up its steps, without the time it waited.",
+        "description": "Tap a title to see everything that happened to the change, or a number to open its issue. The title is the one the issue had when the factory worked on it. This adds up its steps, without the time between them.",
         "gridPos": {
           "x": 12,
           "y": 27,
@@ -548,7 +548,7 @@
               "uid": "grafanacloud-traces"
             },
             "queryType": "traceql",
-            "query": "{ resource.service.name = \"step\" } | sum_over_time(span:duration) by (span.change, trace:id)",
+            "query": "{ resource.service.name = \"step\" } | sum_over_time(span:duration) by (span.change, span.title, trace:id)",
             "step": "10m"
           }
         ],
@@ -575,7 +575,15 @@
             "options": {
               "source": "span.change",
               "format": "regexp",
-              "regExp": "/(?<Change>[^\"]+)/"
+              "regExp": "/(?<Issue>(?<repo>[^\"#]+)#(?<number>[0-9]+))/"
+            }
+          },
+          {
+            "id": "extractFields",
+            "options": {
+              "source": "span.title",
+              "format": "regexp",
+              "regExp": "/^\"?(?<Change>.*?)\"?$/"
             }
           },
           {
@@ -585,6 +593,7 @@
                 "Field": true,
                 "trace:id": true,
                 "span.change": true,
+                "span.title": true,
                 "__name__": true
               },
               "renameByName": {
@@ -592,8 +601,11 @@
               },
               "indexByName": {
                 "Change": 0,
-                "Total": 1,
-                "trace": 2
+                "Issue": 1,
+                "Total": 2,
+                "trace": 3,
+                "repo": 4,
+                "number": 5
               }
             }
           },
@@ -602,7 +614,7 @@
             "options": {
               "sort": [
                 {
-                  "field": "Change",
+                  "field": "Worked",
                   "desc": true
                 }
               ]
@@ -635,6 +647,46 @@
             {
               "matcher": {
                 "id": "byName",
+                "options": "repo"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": true
+                },
+                {
+                  "id": "custom.hideFrom",
+                  "value": {
+                    "legend": true,
+                    "tooltip": true,
+                    "viz": true
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "number"
+              },
+              "properties": [
+                {
+                  "id": "custom.hidden",
+                  "value": true
+                },
+                {
+                  "id": "custom.hideFrom",
+                  "value": {
+                    "legend": true,
+                    "tooltip": true,
+                    "viz": true
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
                 "options": "Worked"
               },
               "properties": [
@@ -648,7 +700,29 @@
                 },
                 {
                   "id": "custom.width",
-                  "value": 110
+                  "value": 80
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Issue"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 105
+                },
+                {
+                  "id": "links",
+                  "value": [
+                    {
+                      "title": "Open the issue",
+                      "url": "https://github.com/tunnel49/${__data.fields.repo}/issues/${__data.fields.number}",
+                      "targetBlank": true
+                    }
+                  ]
                 }
               ]
             },
@@ -659,11 +733,43 @@
               },
               "properties": [
                 {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "auto",
+                    "wrapText": true
+                  }
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "special",
+                      "options": {
+                        "match": "null",
+                        "result": {
+                          "text": "No title",
+                          "index": 0
+                        }
+                      }
+                    },
+                    {
+                      "type": "special",
+                      "options": {
+                        "match": "empty",
+                        "result": {
+                          "text": "No title",
+                          "index": 1
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
                   "id": "links",
                   "value": [
                     {
                       "title": "Show what happened to it",
-                      "url": "/d/change?${__url_time_range}&var-trace=${__data.fields.trace}"
+                      "url": "/d/change?${__url_time_range}&var-trace=${__data.fields.trace}&var-name=${__data.fields.Issue:percentencode}%20${__data.fields.Change:percentencode}"
                     }
                   ]
                 }
