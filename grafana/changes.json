@@ -38,13 +38,124 @@
     },
     "panels": [
       {
-        "id": 1,
+        "id": 4,
         "type": "state-timeline",
         "title": "What the factory worked on",
-        "description": "A row for each change, a bar for each step an agent ran on it. Start and length are rounded down to whole minutes, so a step under a minute has no bar.",
+        "description": "How long the factory worked on each open Theme in each hour. A step counts in the hour it started. Work in two Themes counts in both.",
         "gridPos": {
           "x": 0,
           "y": 0,
+          "w": 24,
+          "h": 11
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "grafanacloud-traces"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "{ resource.service.name = \"theme\" && span.theme != nil } | sum_over_time(span:duration) by (span.theme)",
+            "step": "1h"
+          },
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "{ resource.service.name = \"theme\" } | sum_over_time(span:duration) by (span.theme, resource.service.name)",
+            "step": "1h"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "pattern": "^(?!.*service).*$|\\bnil\\b"
+              }
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^(theme|.*service.*)$",
+              "renamePattern": "No Theme"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^(?=.{23})(.{1,20})\\s.+$",
+              "renamePattern": "$1…"
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "panel-bg"
+                },
+                {
+                  "value": 1,
+                  "color": "#9ec5f4"
+                },
+                {
+                  "value": 900,
+                  "color": "#5598e7"
+                },
+                {
+                  "value": 1800,
+                  "color": "#2a78d6"
+                },
+                {
+                  "value": 2700,
+                  "color": "#184f95"
+                }
+              ]
+            },
+            "unit": "s",
+            "custom": {
+              "fillOpacity": 100,
+              "lineWidth": 0,
+              "insertNulls": 3660000
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "showValue": "never",
+          "rowHeight": 0.8,
+          "mergeValues": false,
+          "legend": {
+            "showLegend": true,
+            "displayMode": "list",
+            "placement": "bottom"
+          }
+        }
+      },
+      {
+        "id": 1,
+        "type": "state-timeline",
+        "title": "Each step, by change",
+        "description": "A row for each change, a bar for each step an agent ran on it. Start and length are rounded down to whole minutes, so a step under a minute has no bar.",
+        "gridPos": {
+          "x": 0,
+          "y": 11,
           "w": 24,
           "h": 16
         },
@@ -333,7 +444,7 @@
         "title": "Builds each hour, by how they ended",
         "gridPos": {
           "x": 0,
-          "y": 16,
+          "y": 27,
           "w": 12,
           "h": 12
         },
@@ -421,7 +532,7 @@
         "description": "Tap a change to see everything that happened to it. This adds up its steps, without the time it waited.",
         "gridPos": {
           "x": 12,
-          "y": 16,
+          "y": 27,
           "w": 12,
           "h": 12
         },
