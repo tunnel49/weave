@@ -16,6 +16,8 @@ any other, but nobody has checked that it is the best one.
   factory write more. [0024](0024-the-factory-writes-the-code/adr.md)
 - **Filing an issue, or writing an OpenSpec Change:** it links to what it came from, so that every Change leads back
   to its Idea. [0025](0025-every-change-leads-to-its-idea/adr.md)
+- **Opening a pull request, or writing its Task or description:** the Task says what is asked for, the text
+  what was delivered, and the code does exactly that. [0028](0028-task-text-and-code-agree/adr.md)
 - **Designing a review, or something a person has to check:** people reading code is temporary, and checks take
   over. [0018](0018-reading-code-is-temporary/adr.md)
 - **Writing down a principle, or changing the audit:** governance is in Temple, and no repo's instructions quote
