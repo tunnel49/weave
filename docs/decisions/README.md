@@ -22,8 +22,8 @@ any other, but nobody has checked that it is the best one.
   over. [0018](0018-reading-code-is-temporary/adr.md)
 - **Writing down a principle, or changing the audit:** governance is in Temple, and no repo's instructions quote
   it. [0019](0019-governance-outside-the-repos/adr.md)
-- **Provisional. Choosing a language:** Go, and Deno for scripts in pipelines.
-  [0017](0017-provisional-go-and-deno/adr.md)
+- **Provisional. Choosing a language:** Rust for new programs where we can choose, Go in loom and Tackler, and Deno
+  for scripts in pipelines. [0032](0032-provisional-prefer-rust/adr.md)
 - **Calling a service, reading a setting, or writing a stand-in for a test:** the core has no configuration, adapters
   decide nothing, and what stands in for the outside is kept apart from both.
   [0026](0026-the-core-has-no-configuration/adr.md)
