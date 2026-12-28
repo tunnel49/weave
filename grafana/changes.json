@@ -583,26 +583,56 @@
             "options": {
               "source": "span.title",
               "format": "regexp",
-              "regExp": "/^\"?(?<Change>.*?)\"?$/"
+              "regExp": "/^\"?(?<Change>.+?)\"?$/"
+            }
+          },
+          {
+            "id": "groupBy",
+            "options": {
+              "fields": {
+                "Issue": {
+                  "aggregations": [],
+                  "operation": "groupby"
+                },
+                "trace": {
+                  "aggregations": [],
+                  "operation": "groupby"
+                },
+                "repo": {
+                  "aggregations": [],
+                  "operation": "groupby"
+                },
+                "number": {
+                  "aggregations": [],
+                  "operation": "groupby"
+                },
+                "Change": {
+                  "aggregations": [
+                    "lastNotNull"
+                  ],
+                  "operation": "aggregate"
+                },
+                "Total": {
+                  "aggregations": [
+                    "sum"
+                  ],
+                  "operation": "aggregate"
+                }
+              }
             }
           },
           {
             "id": "organize",
             "options": {
-              "excludeByName": {
-                "Field": true,
-                "trace:id": true,
-                "span.change": true,
-                "span.title": true,
-                "__name__": true
-              },
+              "excludeByName": {},
               "renameByName": {
-                "Total": "Worked"
+                "Total (sum)": "Time",
+                "Change (lastNotNull)": "Change"
               },
               "indexByName": {
-                "Change": 0,
+                "Change (lastNotNull)": 0,
                 "Issue": 1,
-                "Total": 2,
+                "Total (sum)": 2,
                 "trace": 3,
                 "repo": 4,
                 "number": 5
@@ -614,7 +644,7 @@
             "options": {
               "sort": [
                 {
-                  "field": "Worked",
+                  "field": "Time",
                   "desc": true
                 }
               ]
@@ -687,7 +717,7 @@
             {
               "matcher": {
                 "id": "byName",
-                "options": "Worked"
+                "options": "Time"
               },
               "properties": [
                 {
@@ -696,11 +726,11 @@
                 },
                 {
                   "id": "decimals",
-                  "value": 0
+                  "value": 1
                 },
                 {
                   "id": "custom.width",
-                  "value": 80
+                  "value": 88
                 }
               ]
             },
@@ -712,7 +742,7 @@
               "properties": [
                 {
                   "id": "custom.width",
-                  "value": 105
+                  "value": 97
                 },
                 {
                   "id": "links",
