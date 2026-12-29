@@ -45,6 +45,8 @@ any other, but nobody has checked that it is the best one.
   and only a text with a signed approval is built. [0031](0031-proposals-on-the-task/adr.md)
 - **Writing specs, or choosing how changes to them are described or checked:** our own format, for single
   scenarios, with our own check and merge in place of OpenSpec. [0030](0030-our-own-spec-format/adr.md)
+- **Needing a sentence that our specification language doesn't have:** it gets a Task of its own first, and a person
+  always reads it. [0033](0033-people-read-new-sentences/adr.md)
 - **Placing something on Google Cloud, or picking a zone:** what isn't redundant is kept together, in
   `europe-west3`, where Temporal is. [0014](0014-one-region-europe-west3/adr.md)
 
