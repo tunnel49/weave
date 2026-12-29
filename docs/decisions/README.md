@@ -44,8 +44,8 @@ any other, but nobody has checked that it is the best one.
   a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch/adr.md)
 - **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
   its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
-- **Proposing a change to a spec, approving one, or reading a proposal:** it is an artifact on its Task's issue,
-  and only a text with a signed approval is built. [0031](0031-proposals-on-the-task/adr.md)
+- **Proposing a change to a spec, approving a Task, or starting a build:** the Change is in the Task's text, `/approve`
+  on the Task has it signed, and the build works from the signed copy. [0035](0035-an-approved-task-is-signed/adr.md)
 - **Writing specs, or choosing how changes to them are described or checked:** our own format, for single
   scenarios, with our own check and merge in place of OpenSpec. [0030](0030-our-own-spec-format/adr.md)
 - **Needing a sentence that our specification language doesn't have:** it gets a Task of its own first, and a person

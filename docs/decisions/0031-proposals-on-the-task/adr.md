@@ -1,3 +1,5 @@
+Replaced by [0035](../0035-an-approved-task-is-signed/adr.md), 2026-12-29.
+
 # A proposed spec lives on its Task's issue, and is built only with a signed approval
 
 **Decided:** a proposal is one artifact on its Task's issue, and `main` has only the current specs. A person approves it
