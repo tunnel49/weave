@@ -1,8 +1,9 @@
 # A Task is approved in a comment, and builds work from a signed copy of it
 
 **Decided:** a Task's Change stands in one artifact on its issue, and nothing in the issue's text counts as one. A comment
-pinned to the Task shows `/approve` with a checksum of the title, the text and the Change. Whoever approves quotes it. A workflow in loom signs a copy, with who approved and their role.
-What builds the Task takes its input from the newest signed copy. Whether an approval counts is checked there.
+pinned to the Task shows `/approve` with a checksum of the title, the text and the Change. Whoever approves quotes that
+comment. A workflow in loom signs a copy, with who approved and their role. What builds the Task takes its input from the
+newest signed copy. Whether an approval counts is checked there.
 
 **For your Change**
 - Signing is the same step for a person, an agent and an App. Don't build one that needs a person every time.
