@@ -1,0 +1,27 @@
+# Each repo has its current design, and a Story keeps it right
+
+**Decided:** the design of a change stands in its issue. Each repo has one page, `docs/design.md`, on how it works now.
+History in the repo stands only in decision records. A Story isn't done until the page is right.
+
+**Why:** the design of a change says what was to be different then. Nobody can read from a pile of them how the whole
+works today.
+
+**For your Change**
+- The page says what the parts are and how they fit together, without plans, dates or history. It links the specs for
+  what they do and the records for why, and can link more pages beside it.
+- A Task's pull request updates what the Task makes wrong or adds.
+- What no single Task covers, such as how the parts of several fit together, gets a last Task in the Story, of the kind
+  Docs.
+- Whoever closes a Story first compares the page with `main`.
+- A repo still on OpenSpec has the page too, but keeps the design of each Change in its `design.md`. Its archived
+  Changes go when it leaves OpenSpec, and git keeps them.
+
+**Turned down**
+- Reading the design from the archived Changes: each was right on its day, and nothing says which still holds.
+
+**The strongest case against:** nothing checks the page, and a wrong page misleads more than none.
+
+**Look again when** a design goes wrong because the page was, or the Docs Tasks find nothing to change.
+
+**Evidence:** 2026-12-29, a choice of direction. The Docs Task is a first way to do it and hasn't been tried. dialekt
+writes the first such page ([dialekt PR 64](https://github.com/tunnel49/dialekt/pull/64)).
