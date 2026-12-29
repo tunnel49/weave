@@ -18,8 +18,12 @@ works today.
 
 **Turned down**
 - Reading the design from the archived Changes: each was right on its day, and nothing says which still holds.
+- A branch for each Story, merged to `main` with the design in one pull request: it would keep the two together, but the
+  Tasks are then integrated late, and we no longer deploy continuously.
 
-**The strongest case against:** nothing checks the page, and a wrong page misleads more than none.
+**The strongest case against:** nothing checks the page, and a wrong page misleads more than none. The Design Task also
+has a pull request of its own. Until that is merged, each part on the page is right, but the overview can lag behind
+`main`.
 
 **Look again when** a design goes wrong because the page was, or the Design Tasks find nothing to change.
 
