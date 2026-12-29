@@ -1,3 +1,6 @@
+The rule here on sentences that dialekt doesn't know yet is replaced by
+[0033](../0033-people-read-new-sentences/adr.md), 2026-12-29.
+
 # Specs and proposals are in our own format, checked and merged by our own code
 
 **Decided:** we stop using OpenSpec. This replaces [0013](../0013-provisional-keep-openspec/adr.md). Specs stay in
