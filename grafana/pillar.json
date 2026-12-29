@@ -1,0 +1,460 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "pillar"
+  },
+  "spec": {
+    "title": "One principle",
+    "time": {
+      "from": "now-14d",
+      "to": "now"
+    },
+    "schemaVersion": 41,
+    "annotations": {
+      "list": [
+        {
+          "name": "New metric or way of counting",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "grafanacloud-prom"
+          },
+          "enable": true,
+          "iconColor": "purple",
+          "target": {
+            "refId": "Anno",
+            "expr": "count by (metric) (last_over_time(pillar_metric_all_cases{pillar=\"${pillar:raw}\"}[6h]) unless last_over_time(pillar_metric_all_cases{pillar=\"${pillar:raw}\"}[7d] offset 6h)) and on () count(last_over_time(pillar_metric_all_cases[7d] offset 6h))",
+            "interval": "6h"
+          },
+          "step": "6h",
+          "titleFormat": "New, or counted in a new way",
+          "textFormat": "{{metric}}"
+        }
+      ]
+    },
+    "panels": [
+      {
+        "id": 1,
+        "type": "stat",
+        "title": "$pillar",
+        "description": "The harmonic mean of its measured metrics, so a low one weighs much more than a high one.",
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 4
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max by (pillar, note) ((last_over_time(pillar_score{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_score{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m])))) * on (pillar) group_left (note) (label_replace(label_replace(count_values by (pillar) (\"n\", count by (pillar) (count by (pillar, metric) ((last_over_time(pillar_metric_score{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_metric_score{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m]))))))), \"note\", \"$1 metrics\", \"n\", \"(.+)\"), \"note\", \"⚠ only 1 metric\", \"n\", \"1\")))\nor on (pillar) label_replace(0 * count by (pillar) ((last_over_time(pillar_metric_all_cases{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_metric_all_cases{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m]))))), \"note\", \"too few cases this week\", \"\", \"\")\nor on (pillar) label_replace(label_replace(0 * count(last_over_time(pillar_metric_all_cases[3d])), \"pillar\", \"${pillar:raw}\", \"\", \"\"), \"note\", \"no metric yet\", \"\", \"\")",
+            "instant": true,
+            "legendFormat": "{{note}}"
+          }
+        ],
+        "options": {
+          "textMode": "value_and_name",
+          "colorMode": "background_solid",
+          "graphMode": "none",
+          "justifyMode": "center",
+          "orientation": "auto",
+          "text": {
+            "titleSize": 14,
+            "valueSize": 38
+          },
+          "reduceOptions": {
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "",
+            "values": false
+          }
+        },
+        "fieldConfig": {
+          "defaults": {
+            "decimals": 1,
+            "noValue": "No data for 3 days",
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "#5f6570"
+                },
+                {
+                  "value": 1,
+                  "color": "#b3261e"
+                },
+                {
+                  "value": 2,
+                  "color": "#c2570c"
+                },
+                {
+                  "value": 3,
+                  "color": "#8a6d00"
+                },
+                {
+                  "value": 4,
+                  "color": "#2e7d32"
+                }
+              ]
+            },
+            "mappings": [
+              {
+                "type": "value",
+                "options": {
+                  "0": {
+                    "text": "–",
+                    "index": 0
+                  }
+                }
+              }
+            ]
+          },
+          "overrides": []
+        }
+      },
+      {
+        "id": 2,
+        "type": "table",
+        "title": "Its metrics",
+        "description": "Good cases out of all cases in seven days. With fewer than five cases a metric isn't measured. How each is counted, and the metrics to come: weave#85.",
+        "gridPos": {
+          "x": 0,
+          "y": 4,
+          "w": 24,
+          "h": 7
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "targets": [
+          {
+            "refId": "G",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max by (metric) ((last_over_time(pillar_metric_good_cases{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_metric_good_cases{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m])))))",
+            "instant": true,
+            "format": "table"
+          },
+          {
+            "refId": "N",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max by (metric) ((last_over_time(pillar_metric_all_cases{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_metric_all_cases{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m])))))",
+            "instant": true,
+            "format": "table"
+          },
+          {
+            "refId": "S",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max by (metric) ((last_over_time(pillar_metric_score{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_metric_score{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m])))))",
+            "instant": true,
+            "format": "table"
+          },
+          {
+            "refId": "P",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "max by (metric) ((last_over_time(pillar_metric_good_cases{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_metric_good_cases{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m]))))) / max by (metric) ((last_over_time(pillar_metric_all_cases{pillar=\"${pillar:raw}\"}[3d]) and max_over_time(timestamp(pillar_metric_all_cases{pillar=\"${pillar:raw}\"})[3d:5m]) == scalar(max(max_over_time(timestamp(pillar_metric_all_cases)[3d:5m])))))",
+            "instant": true,
+            "format": "table"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "merge",
+            "options": {}
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "Time": true
+              },
+              "indexByName": {
+                "metric": 0,
+                "Value #S": 1,
+                "Value #P": 2,
+                "Value #G": 3,
+                "Value #N": 4
+              },
+              "renameByName": {
+                "metric": "Metric",
+                "Value #S": "Score",
+                "Value #P": "Share",
+                "Value #G": "Good",
+                "Value #N": "All"
+              }
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "noValue": "No metric yet",
+            "custom": {
+              "align": "left"
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Metric"
+              },
+              "properties": [
+                {
+                  "id": "custom.minWidth",
+                  "value": 150
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "auto",
+                    "wrapText": true
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Share"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "percentunit"
+                },
+                {
+                  "id": "decimals",
+                  "value": 1
+                },
+                {
+                  "id": "custom.width",
+                  "value": 75
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byRegexp",
+                "options": "/^(Good|All)$/"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 60
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Score"
+              },
+              "properties": [
+                {
+                  "id": "noValue",
+                  "value": "Not measured"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 115
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-background"
+                  }
+                },
+                {
+                  "id": "thresholds",
+                  "value": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "value": null,
+                        "color": "#5f6570"
+                      },
+                      {
+                        "value": 1,
+                        "color": "#b3261e"
+                      },
+                      {
+                        "value": 2,
+                        "color": "#c2570c"
+                      },
+                      {
+                        "value": 3,
+                        "color": "#8a6d00"
+                      },
+                      {
+                        "value": 4,
+                        "color": "#2e7d32"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "showHeader": true,
+          "cellHeight": "sm"
+        }
+      },
+      {
+        "id": 3,
+        "type": "timeseries",
+        "title": "How its metrics moved",
+        "description": "A line across marks when a metric was added or began to be counted in a new way, which starts a line of its own.",
+        "gridPos": {
+          "x": 0,
+          "y": 11,
+          "w": 24,
+          "h": 9
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "last_over_time(pillar_metric_score{pillar=\"${pillar:raw}\"}[36h])",
+            "legendFormat": "{{metric}}",
+            "interval": "1h"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "min": 0,
+            "max": 5.2,
+            "decimals": 1,
+            "unit": "none",
+            "custom": {
+              "lineWidth": 2,
+              "lineInterpolation": "stepAfter",
+              "showPoints": "never",
+              "spanNulls": false,
+              "axisSoftMin": 1
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "asc"
+          }
+        }
+      }
+    ],
+    "links": [
+      {
+        "title": "All nine",
+        "type": "link",
+        "url": "/d/pillars",
+        "keepTime": true
+      },
+      {
+        "title": "How each metric is counted",
+        "type": "link",
+        "url": "https://github.com/tunnel49/weave/issues/85",
+        "targetBlank": true
+      }
+    ],
+    "templating": {
+      "list": [
+        {
+          "name": "pillar",
+          "label": "Principle",
+          "type": "custom",
+          "query": "Expand span and batch by improving the machinery, Hand over goals\\, not tasks, The agent sees and acts wherever a human can, Fix the machinery\\, not the output, Define and enforce the qualities you care about, The agent isn't done until the checks pass, Value flows faster as span and batch grow, Humans spend their time on problems\\, not on reviewing, No human reads or writes code",
+          "current": {
+            "text": "Expand span and batch by improving the machinery",
+            "value": "Expand span and batch by improving the machinery"
+          },
+          "options": [
+            {
+              "text": "Expand span and batch by improving the machinery",
+              "value": "Expand span and batch by improving the machinery",
+              "selected": true
+            },
+            {
+              "text": "Hand over goals, not tasks",
+              "value": "Hand over goals, not tasks",
+              "selected": false
+            },
+            {
+              "text": "The agent sees and acts wherever a human can",
+              "value": "The agent sees and acts wherever a human can",
+              "selected": false
+            },
+            {
+              "text": "Fix the machinery, not the output",
+              "value": "Fix the machinery, not the output",
+              "selected": false
+            },
+            {
+              "text": "Define and enforce the qualities you care about",
+              "value": "Define and enforce the qualities you care about",
+              "selected": false
+            },
+            {
+              "text": "The agent isn't done until the checks pass",
+              "value": "The agent isn't done until the checks pass",
+              "selected": false
+            },
+            {
+              "text": "Value flows faster as span and batch grow",
+              "value": "Value flows faster as span and batch grow",
+              "selected": false
+            },
+            {
+              "text": "Humans spend their time on problems, not on reviewing",
+              "value": "Humans spend their time on problems, not on reviewing",
+              "selected": false
+            },
+            {
+              "text": "No human reads or writes code",
+              "value": "No human reads or writes code",
+              "selected": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
