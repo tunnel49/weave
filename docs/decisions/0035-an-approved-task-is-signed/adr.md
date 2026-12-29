@@ -1,8 +1,8 @@
 # A Task is approved in a comment, and builds work from a signed copy of it
 
-**Decided:** a Task's own text holds its Change. A comment pinned to the Task shows `/approve` with a checksum of the title
-and text. Whoever approves quotes that comment. A workflow in loom signs a copy, with who approved and their role. What builds the Task takes its input from the newest signed
-copy. Whether an approval counts is checked there.
+**Decided:** a Task's own text holds its Change. A comment pinned to the Task shows `/approve` with a checksum of the
+title and text. Whoever approves quotes that comment. A workflow in loom signs a copy, with who approved and their role.
+What builds the Task takes its input from the newest signed copy. Whether an approval counts is checked there.
 
 **For your Change**
 - Signing is the same step for a person, an agent and an App. Don't build one that needs a person every time.
