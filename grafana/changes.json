@@ -149,13 +149,225 @@
         }
       },
       {
+        "id": 5,
+        "type": "state-timeline",
+        "title": "Which principle it worked for",
+        "description": "How long the factory worked for each of our nine principles in each hour. A step counts in the hour it started, for the principle (the field Pillar) of its issue or of the nearest issue above that has one.",
+        "gridPos": {
+          "x": 0,
+          "y": 11,
+          "w": 12,
+          "h": 12
+        },
+        "datasource": {
+          "type": "tempo",
+          "uid": "grafanacloud-traces"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "tempo",
+              "uid": "grafanacloud-traces"
+            },
+            "queryType": "traceql",
+            "query": "{ resource.service.name = \"pillar\" } | sum_over_time(span:duration) by (span.position)",
+            "step": "1h"
+          }
+        ],
+        "transformations": [
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^1$",
+              "renamePattern": "Expand span and…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^2$",
+              "renamePattern": "Hand over goals, not…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^3$",
+              "renamePattern": "The agent sees and…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^4$",
+              "renamePattern": "Fix the machinery,…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^5$",
+              "renamePattern": "Define and enforce…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^6$",
+              "renamePattern": "The agent isn't done…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^7$",
+              "renamePattern": "Value flows faster…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^8$",
+              "renamePattern": "Humans spend their…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^9$",
+              "renamePattern": "No human reads or…"
+            }
+          },
+          {
+            "id": "renameByRegex",
+            "options": {
+              "regex": "^(?!Expand span |Hand over go|The agent se|Fix the mach|Define and e|The agent is|Value flows |Humans spend|No human rea).*$",
+              "renamePattern": "No principle"
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds"
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "panel-bg"
+                },
+                {
+                  "value": 1,
+                  "color": "#9ec5f4"
+                },
+                {
+                  "value": 900,
+                  "color": "#5598e7"
+                },
+                {
+                  "value": 1800,
+                  "color": "#2a78d6"
+                },
+                {
+                  "value": 2700,
+                  "color": "#184f95"
+                }
+              ]
+            },
+            "unit": "s",
+            "custom": {
+              "fillOpacity": 100,
+              "lineWidth": 0,
+              "insertNulls": 3660000
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "showValue": "never",
+          "rowHeight": 0.8,
+          "mergeValues": false,
+          "legend": {
+            "showLegend": true,
+            "displayMode": "list",
+            "placement": "bottom"
+          }
+        }
+      },
+      {
+        "id": 6,
+        "type": "bargauge",
+        "title": "Time on each principle",
+        "description": "The hours of the graph beside it, added up. Time that a step waited for a machine counts too.",
+        "gridPos": {
+          "x": 12,
+          "y": 11,
+          "w": 12,
+          "h": 12
+        },
+        "datasource": {
+          "type": "datasource",
+          "uid": "-- Dashboard --"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "datasource",
+              "uid": "-- Dashboard --"
+            },
+            "panelId": 5,
+            "withTransforms": true
+          }
+        ],
+        "transformations": [
+          {
+            "id": "reduce",
+            "options": {
+              "reducers": [
+                "sum"
+              ]
+            }
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "unit": "s",
+            "decimals": 1,
+            "min": 0,
+            "color": {
+              "mode": "fixed",
+              "fixedColor": "#2a78d6"
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "orientation": "horizontal",
+          "displayMode": "basic",
+          "namePlacement": "left",
+          "valueMode": "text",
+          "showUnfilled": false,
+          "reduceOptions": {
+            "values": true,
+            "calcs": [
+              "lastNotNull"
+            ],
+            "fields": "/^Total$/"
+          }
+        }
+      },
+      {
         "id": 1,
         "type": "state-timeline",
         "title": "Each step, by change",
         "description": "A row for each change, a bar for each step an agent ran on it. Start and length are rounded down to whole minutes, so a step under a minute has no bar.",
         "gridPos": {
           "x": 0,
-          "y": 11,
+          "y": 23,
           "w": 24,
           "h": 16
         },
@@ -444,7 +656,7 @@
         "title": "Builds each hour, by how they ended",
         "gridPos": {
           "x": 0,
-          "y": 27,
+          "y": 39,
           "w": 12,
           "h": 12
         },
@@ -532,7 +744,7 @@
         "description": "Tap a title to see everything that happened to the change, or a number to open its issue. The title is the one the issue had when the factory worked on it. This adds up its steps, without the time between them.",
         "gridPos": {
           "x": 12,
-          "y": 27,
+          "y": 39,
           "w": 12,
           "h": 12
         },
