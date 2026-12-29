@@ -10,8 +10,8 @@ works today.
 - The page says what the parts are and how they fit together, without plans, dates or history. It links the specs for
   what they do and the records for why, and can link more pages beside it.
 - A Task's pull request updates what the Task makes wrong or adds.
-- What no single Task covers, such as how the parts of several fit together, gets a last Task in the Story, of a new kind,
-  Design. Its review asks whether the page matches `main` and hangs together.
+- What no single Task covers, such as how the parts of several fit together, gets a last Task in the Story, of a new
+  kind, Design. Its review asks whether the page matches `main` and hangs together.
 - Whoever closes a Story first compares the page with `main`.
 - A repo still on OpenSpec has the page too, but keeps the design of each Change in its `design.md`. Its archived
   Changes go when it leaves OpenSpec, and git keeps them.
@@ -23,5 +23,5 @@ works today.
 
 **Look again when** a design goes wrong because the page was, or the Design Tasks find nothing to change.
 
-**Evidence:** 2026-12-29, a choice of direction. No Design Task has been tried, and until our issues have the kind, such a
-Task has none. dialekt writes the first such page ([dialekt PR 64](https://github.com/tunnel49/dialekt/pull/64)).
+**Evidence:** 2026-12-29, a choice of direction. No Design Task has been tried, and until our issues have the kind, such
+a Task has none. dialekt writes the first such page ([dialekt PR 64](https://github.com/tunnel49/dialekt/pull/64)).
