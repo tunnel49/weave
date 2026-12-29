@@ -12,7 +12,7 @@ live. The records are listed in [docs/decisions](docs/decisions/README.md).
 
 A decision about one codebase stays in that repo's own `docs/decisions/`, even if others may find it
 interesting. Tackler keeping its own GitHub provider is an example. Code and settings don't belong here
-either.
+either, apart from what serves all the repos: the site, the dashboards and the updates of dependencies.
 
 ## The site
 `site/` is the page that presents Weave: plain HTML and CSS, with no build step. A merge to `main` that
@@ -29,6 +29,23 @@ from `main` itself, so a merge changes the dashboard. They show the traces that 
 ([what is in them](https://github.com/tunnel49/loom/blob/main/openspec/specs/runs-in-grafana/spec.md)), and `pillars.json`
 and `pillar.json` show the scores of the nine principles, which loom counts once a day
 ([how](https://github.com/tunnel49/weave/issues/85)). `pillars.json` also shows how long the factory worked for each. A dashboard's name in Grafana's addresses is its `metadata.name`.
+
+## Updates of dependencies
+"Update · Dependencies" (`.github/workflows/renovate.yaml`) runs [Renovate](https://docs.renovatebot.com/) every Monday, for the
+repos named in `renovate/config.json5`. In each it opens a few pull requests: one with the small updates, one for GitHub's
+actions, one per new major version, and one with security fixes. It merges nothing. Every new version waits 7 days, a security
+fix too: an urgent one is made by hand. **Run workflow** with "Only show what it would do" ticked writes nothing: the run's log
+says what it would open.
+
+- **To add a repo**, name it in `renovate/config.json5` and in the workflow.
+- **A tool pinned by hand** is updated when its version and its SHA-256 are on two lines after each other, as `DENO_VERSION` and
+  `DENO_SHA256` are in loom, and it has an entry under `customManagers`.
+- **Not updated:** jq in the agent's image, the images named in Go code, Go in tackler's `install-toolchain`, and what comes from npm.
+- **Its App** is `tunnel49-weave-renovate`, with the permissions in `renovate/app.json` and no private key. Made once by hand with
+  [this filled-in form](https://github.com/organizations/tunnel49/settings/apps/new?name=tunnel49-weave-renovate&url=https%3A%2F%2Fgithub.com%2Ftunnel49%2Fweave&description=Weave%20renovate%3A%20opens%20pull%20requests%20that%20update%20dependencies&public=false&webhook_active=false&checks=read&contents=write&pull_requests=write&statuses=write&vulnerability_alerts=read&workflows=write),
+  a policy `weave/renovate` under **Credentials** → **Workload federation** (this repo, `main`, `.github/workflows/renovate.yaml`, the
+  events `schedule` and `workflow_dispatch`), and an installation on all repositories. Its client ID is `RENOVATE_CLIENT_ID` in
+  [loom's settings](https://github.com/tunnel49/loom/blob/environment/settings.env).
 
 The repo is public. Changes follow
 [loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md). The check `pr-title` fails a pull
