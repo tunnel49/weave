@@ -13,15 +13,25 @@ one Task, filed under the Task's address. Then a job that can't read issues look
 | Is the newest one whole? | Yes, also with 163,631 characters |
 | What about a Task that nobody approved? | Refused |
 
-**Not tried:** signing from a comment, and ci's comparison. The first comes next, with
-[dialekt#69](https://github.com/tunnel49/dialekt/issues/69).
+2026-12-29, with the first Task that was really approved this way,
+[dialekt#93](https://github.com/tunnel49/dialekt/issues/93). The approver quoted the pinned comment, and
+[the run](https://github.com/tunnel49/dialekt/actions/runs/52616788151) signed it:
+
+| Question | Seen |
+|---|---|
+| Does a quote on GitHub hold the line with the checksum? | Yes, in a code block, as in the comment |
+| How long does it take? | 46 seconds until the pinned comment says who approved |
+| Is the copy the approved text? | Yes, its checksum is that of the title and text |
+| Does a job with its own token find the copy? | Yes, in the Task's own repo |
+
+**Not tried:** an approval by an App or by somebody without the right role, and ci's comparison.
 
 ## What is known about comments
 - GitHub runs the workflow from `main` for a new comment. In loom, comments by an App and by the account of Claude's
   sessions have started such runs. A comment made with a job's own token starts none.
-- The text can change while somebody reads it. So nothing is signed if it was edited after the comment, or in the ten
-  minutes before. An older edit can still be missed on a page that was open for long. The answer on the Task says when the
-  text was last edited.
+- The text can change while somebody reads it. So the comment names it by its checksum, and nothing is signed when the text
+  has another one by then. The pinned comment says when the text was last edited.
+- The checksum is a whole SHA-256. With a short one, somebody could prepare two texts that share it.
 - A comment can be edited by others with Write, so an edited one doesn't count.
 
 ## Why it was taken up again
