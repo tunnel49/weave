@@ -13,8 +13,16 @@ one Task, filed under the Task's address. Then a job that can't read issues look
 | Is the newest one whole? | Yes, also with 163,631 characters |
 | What about a Task that nobody approved? | Refused |
 
-**Not tried:** a person's approval, and ci's comparison. The approval comes first, with
+**Not tried:** signing from a comment, and ci's comparison. The first comes next, with
 [dialekt#69](https://github.com/tunnel49/dialekt/issues/69).
+
+## What is known about comments
+- GitHub runs the workflow from `main` for a new comment. In loom, comments by an App and by the account of Claude's
+  sessions have started such runs. A comment made with a job's own token starts none.
+- The text can change while somebody reads it. So nothing is signed if it was edited after the comment, or in the ten
+  minutes before. An older edit can still be missed on a page that was open for long. The answer on the Task says when the
+  text was last edited.
+- A comment can be edited by others with Write, so an edited one doesn't count.
 
 ## Why it was taken up again
 A record like this was closed on 2026-12-27 ([weave PR 82](https://github.com/tunnel49/weave/pull/82)), since designs were
