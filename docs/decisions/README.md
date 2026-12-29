@@ -3,7 +3,8 @@
 Read this list when you design a Change, in any repo, before you choose anything. Each line says when a
 decision applies and what it is. Open a record when its line fits your Change. The repo you are changing
 has its own list too: [loom](https://github.com/tunnel49/loom/tree/main/docs/decisions),
-[tackler](https://github.com/tunnel49/tackler/tree/main/docs/decisions).
+[tackler](https://github.com/tunnel49/tackler/tree/main/docs/decisions),
+[dialekt](https://github.com/tunnel49/dialekt/tree/main/docs/decisions).
 
 **Provisional** marks a choice made to move on, without trying it or comparing the options. It holds like
 any other, but nobody has checked that it is the best one.
