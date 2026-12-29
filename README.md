@@ -37,6 +37,9 @@ actions, one per new major version, and one with security fixes. It merges nothi
 fix too: an urgent one is made by hand. **Run workflow** with "Only show what it would do" ticked writes nothing: the run's log
 says what it would open.
 
+When a run has ended, its log goes to our Grafana, with a last line on how it ended (`renovate/log.jq`). The key for that is made by
+an Apply in [tackler](https://github.com/tunnel49/tackler/blob/main/config/weave/grafana.yaml), and Renovate never gets it.
+
 - **To add a repo**, name it in `renovate/config.json5` and in the workflow.
 - **A tool pinned by hand** is updated when its version and its SHA-256 are on two lines after each other, as `DENO_VERSION` and
   `DENO_SHA256` are in loom, and it has an entry under `customManagers`.
