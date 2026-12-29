@@ -107,7 +107,7 @@ jobs:
         uses: tunnel49/loom/.github/actions/settings@main
         with:
           from: weave
-          names: GOOGLE_PROJECT GRAFANA_OTLP_URL GRAFANA_OTLP_USER RENOVATE_GRAFANA_KEY_SECRET RENOVATE_LOG_WIF_PROVIDER
+          names: GRAFANA_OTLP_URL GRAFANA_OTLP_USER RENOVATE_GRAFANA_KEY_SECRET RENOVATE_LOG_WIF_PROVIDER
 
       # A pattern that matches nothing is no failure, a name would be.
       - name: Get Renovate's log
@@ -115,6 +115,10 @@ jobs:
         with:
           pattern: renovate-log
           path: log
+
+      # The sign-in warns when it isn't told the project.
+      - name: Take the Google project from the secret's name
+        run: echo "GOOGLE_PROJECT=$(cut -d/ -f2 <<<"$RENOVATE_GRAFANA_KEY_SECRET")" >> "$GITHUB_ENV"
 
       - name: Sign in to Google Cloud
         id: google
