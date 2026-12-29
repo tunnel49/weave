@@ -105,6 +105,9 @@ jobs:
 
       - name: This organization's settings
         uses: tunnel49/loom/.github/actions/settings@main
+        with:
+          from: weave
+          names: GOOGLE_PROJECT GRAFANA_OTLP_URL GRAFANA_OTLP_USER RENOVATE_GRAFANA_KEY_SECRET RENOVATE_LOG_WIF_PROVIDER
 
       # A pattern that matches nothing is no failure, a name would be.
       - name: Get Renovate's log
