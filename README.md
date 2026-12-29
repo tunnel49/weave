@@ -32,9 +32,10 @@ and `pillar.json` show the scores of the nine principles, which loom counts once
 
 ## Updates of dependencies
 "Update · Dependencies" (`.github/workflows/renovate.yaml`) runs [Renovate](https://docs.renovatebot.com/) every Monday, for the
-repos named in `renovate/config.json5`. In each it opens a few pull requests: one with the small updates, one for GitHub's actions, one per
-new major version, and one with security fixes. A new version waits 7 days, a security fix doesn't. It merges nothing. **Run
-workflow** with "Only show what it would do" ticked writes nothing: the run's log says what it would open.
+repos named in `renovate/config.json5`. In each it opens a few pull requests: one with the small updates, one for GitHub's
+actions, one per new major version, and one with security fixes. It merges nothing. Every new version waits 7 days, a security
+fix too: an urgent one is made by hand. **Run workflow** with "Only show what it would do" ticked writes nothing: the run's log
+says what it would open.
 
 - **To add a repo**, name it in `renovate/config.json5` and in the workflow.
 - **A tool pinned by hand** is updated when its version and its SHA-256 are on two lines after each other, as `DENO_VERSION` and
