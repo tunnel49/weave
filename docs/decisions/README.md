@@ -42,6 +42,8 @@ any other, but nobody has checked that it is the best one.
   own. [0023](0023-provisional-project-for-direction/adr.md)
 - **Adding a setting that differs between organizations or environments, or a GitHub variable:** it goes in
   a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch/adr.md)
+- **Using a setting in a second repo, or adding one that several repos use:** it is on weave's branch `environment`, and a job
+  takes it by name. [0036](0036-shared-settings-in-weave/adr.md)
 - **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
   its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
 - **Proposing a change to a spec, approving a Task, or starting a build:** the Change is in the Task's text, `/approve`
