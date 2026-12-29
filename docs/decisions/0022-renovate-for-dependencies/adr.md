@@ -1,8 +1,8 @@
 # Renovate keeps dependencies up to date, run by ourselves
 
 **Decided:** [Renovate](https://docs.renovatebot.com/) proposes updates of dependencies in every repo. It runs in
-our own Actions with a GitHub App of its own. It isn't built yet
-([loom#174](https://github.com/tunnel49/loom/issues/174)).
+this repo's Actions, for all of them, with a GitHub App of its own
+([weave#113](https://github.com/tunnel49/weave/issues/113)).
 
 **For your Change**
 - Don't turn on Dependabot's version updates in a repo.
