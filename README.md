@@ -26,8 +26,9 @@ Opening or refreshing the page takes 2 of those, and 2 searches that GitHub coun
 ## The dashboards
 `grafana/` holds the dashboards of [our Grafana](https://tunnel49.grafana.net), one JSON file each. Grafana reads them
 from `main` itself, so a merge changes the dashboard. They show the traces that loom's builds send
-([what is in them](https://github.com/tunnel49/loom/blob/main/openspec/specs/runs-in-grafana/spec.md)). A dashboard's name in
-Grafana's addresses is its `metadata.name`.
+([what is in them](https://github.com/tunnel49/loom/blob/main/openspec/specs/runs-in-grafana/spec.md)), and `pillars.json`
+and `pillar.json` show the scores of the nine principles, which loom counts once a day
+([how](https://github.com/tunnel49/weave/issues/85)). A dashboard's name in Grafana's addresses is its `metadata.name`.
 
 The repo is public. Changes follow
 [loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md). The check `pr-title` fails a pull
