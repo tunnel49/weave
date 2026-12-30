@@ -3,7 +3,7 @@
 2026-12-30. This is a starting point, chosen quickly and on purpose.
 
 ## Tried
-A script turned the 31 catalogue entries of loom, tackler and temple into pages, and made an index of them.
+A script turned the 31 catalogue entries of loom, tackler and temple into the graph's entries, and made an index of them.
 
 - The index had 60 links, none leading nowhere, and was 13 KB. A browser can load and search that without a database.
 - It answered which things need Tackler's key ring, also through others (six), and which Apps may administer repositories
@@ -16,13 +16,16 @@ A script turned the 31 catalogue entries of loom, tackler and temple into pages,
 - **Other forms.** RDF with a query language, a graph database and an embedded database were thought of, not tried.
 - **The Open Knowledge Format.** [Version 0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md)
   was read. It is also Markdown with a header that needs only `type`, but its links have no kind, and it still makes
-  breaking changes. Whether our pages pass as it wasn't checked.
+  breaking changes. Whether our entries pass as it wasn't checked.
+- **Generating documentation from a graph,** beyond the catalogue's own web page. Today `docs/design.md` in each repo is
+  written by hand ([0034](../0034-each-repo-has-its-current-design/adr.md)), and so are the specs and these records. That
+  stands until something replaces it. How, and in which order, isn't worked out.
 - **Whether anyone decides better with it,** a person or an agent.
-- **The web page, and reading the pages from GitHub.** Neither is built.
+- **The web page, and reading the entries from GitHub.** Neither is built.
 - **More than 31 things,** and more kinds than a catalogue has: decisions, specs, issues, domain knowledge.
 
 ## Known weaknesses
-- **Nothing keeps a page true.** Today's catalogue lacks two Apps that have a workflow each, and nobody had noticed.
+- **Nothing keeps an entry true.** Today's catalogue lacks two Apps that have a workflow each, and nobody had noticed.
 - **A fact has no source and no date** beyond its file's history in git.
 - **Only public repos** are in it.
 - **The names of facts and links are free.** Two repos can name the same fact differently.
@@ -33,5 +36,5 @@ loom and tackler. They noticed 90% of the earlier decisions with a graph of all 
 told to look in issues and pull requests. The advice then was not to build one.
 
 That trial was about finding what was once decided. This graph is for something narrower: exact answers about what
-exists and what holds for it, which so far have been lists in loom's code. It doesn't show that a graph of everything would
-pay off.
+exists and what holds for it, which so far have been lists in loom's code. That a graph of everything
+pays off is the direction we chose, not something we have shown.
