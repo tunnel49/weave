@@ -34,8 +34,9 @@ any other, but nobody has checked that it is the best one.
   questions about the supply chain. [0029](0029-no-npm-and-what-we-fetch/adr.md)
 - **Keeping dependencies up to date, or pinning a version by hand:** Renovate, run by ourselves.
   [0022](0022-renovate-for-dependencies/adr.md)
-- **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
-  catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
+- **Provisional. Adding a service, an App or a cloud resource, saying what holds for a repo, or working on a knowledge
+  graph:** a page for each thing in its own repo, gathered into one static index, without Backstage.
+  [0037](0037-provisional-catalogue-is-a-first-graph/adr.md)
 - **Provisional. Testing Behaviour:** scenarios run straight from the spec, with a small runner of our own.
   [0021](0021-provisional-own-spec-runner/adr.md)
 - **Provisional. Changing which issues are on which GitHub Project:** Goals, Themes and Ideas get one of their
