@@ -20,8 +20,8 @@ generated for people. We don't run Backstage.
 **Turned down**
 - Running Backstage: a server and a database to look after, built with npm
   ([0029](../0029-no-npm-and-what-we-fetch/adr.md)). An index can be static.
-- A format of our own. We aren't tied to Backstage's, but it exists and is widely used. Changing it takes a proper look at
-  what else there is.
+- A format of our own. We aren't tied to Backstage's, but it is familiar, widely used and probably the most suitable
+  source for a graph that we have so far. Changing it takes a proper look at what else there is.
 
 **The strongest case against:** in our own trial a graph helped agents no more than search did.
 
