@@ -13,3 +13,6 @@ weave holds what serves all of our repositories. Its parts don't depend on each 
 
 The check `ci` formats, lints and tests the Rust code on each pull request. The check `pr-title` reads the pull request's
 title and text.
+
+A Task is approved in a comment on it, and `approve-task.yaml` signs a copy of what was approved. The factory doesn't require
+that here yet: the label `tunnel49.net/unsigned-tasks` in `catalog-info.yaml` says so.
