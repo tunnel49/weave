@@ -1,0 +1,16 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: weave
+  title: Weave
+  description: The decisions that bind more than one repository, the dashboards and the settings of Renovate.
+  labels:
+    tunnel49.net/integrity-tier: control
+    tunnel49.net/data-class: public
+  annotations:
+    github.com/project-slug: tunnel49/weave
+    backstage.io/source-location: url:https://github.com/tunnel49/weave/tree/main/
+spec:
+  type: documentation
+  lifecycle: production
+  owner: group:maintainers
