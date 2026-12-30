@@ -12,7 +12,8 @@ live. The records are listed in [docs/decisions](docs/decisions/README.md).
 
 A decision about one codebase stays in that repo's own `docs/decisions/`, even if others may find it
 interesting. Tackler keeping its own GitHub provider is an example. Code and settings don't belong here
-either, apart from what serves all the repos: the site, the dashboards and the updates of dependencies.
+either, apart from what serves all the repos: the site, the dashboards, the updates of dependencies and the index
+of the service catalogue.
 
 ## The site
 `site/` is the page that presents Weave: plain HTML and CSS, with no build step. A merge to `main` that

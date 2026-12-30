@@ -1,0 +1,10 @@
+[package]
+name = "catalogue"
+description = "Gathers the service catalogues of our repositories into one index."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+yaml_serde.workspace = true
