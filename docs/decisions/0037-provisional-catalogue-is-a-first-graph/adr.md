@@ -12,7 +12,8 @@ generated for people. We don't run Backstage.
 - What holds for a whole repo is a label in that repo's catalogue, not a list of repos elsewhere.
 - To correct what the web page says, change the entity. The page itself is never edited.
 - A decision about one repo reads that repo's files on `main`. The index can be hours old.
-- The index and its page: [loom#1130](https://github.com/tunnel49/loom/issues/1130).
+- The index, the command that makes it and its page are in weave, since they serve every repo:
+  [weave#142](https://github.com/tunnel49/weave/issues/142).
 - Decision records don't join it yet, so
   [loom/ADR-0023](https://github.com/tunnel49/loom/blob/main/docs/decisions/0023-decisions-are-read-at-design/adr.md) stands.
 - Expect a rewrite, and build nothing that makes one hard.
