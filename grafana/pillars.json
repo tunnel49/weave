@@ -916,13 +916,94 @@
         }
       },
       {
+        "id": 14,
+        "type": "timeseries",
+        "title": "How the metrics moved",
+        "description": "The share of good cases in seven days, for each metric. The dashed lines are where the score changes: from 20% it is 2, from 50% 3, from 80% 4 and from 95% 5. A metric with fewer than five cases has no line.",
+        "gridPos": {
+          "x": 0,
+          "y": 12,
+          "w": 24,
+          "h": 11
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "grafanacloud-prom"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "prometheus",
+              "uid": "grafanacloud-prom"
+            },
+            "expr": "last_over_time(pillar_metric_good_cases[36h]) / last_over_time(pillar_metric_all_cases[36h]) and last_over_time(pillar_metric_all_cases[36h]) >= 5",
+            "legendFormat": "{{metric}}",
+            "interval": "1h"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "min": 0,
+            "max": 1,
+            "decimals": 0,
+            "unit": "percentunit",
+            "custom": {
+              "lineWidth": 2,
+              "lineInterpolation": "linear",
+              "showPoints": "never",
+              "spanNulls": false,
+              "thresholdsStyle": {
+                "mode": "dashed"
+              }
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "transparent"
+                },
+                {
+                  "value": 0.2,
+                  "color": "#c2570c"
+                },
+                {
+                  "value": 0.5,
+                  "color": "#8a6d00"
+                },
+                {
+                  "value": 0.8,
+                  "color": "#2e7d32"
+                },
+                {
+                  "value": 0.95,
+                  "color": "#2e7d32"
+                }
+              ]
+            }
+          },
+          "overrides": []
+        },
+        "options": {
+          "legend": {
+            "displayMode": "list",
+            "placement": "bottom"
+          },
+          "tooltip": {
+            "mode": "multi",
+            "sort": "desc"
+          }
+        }
+      },
+      {
         "id": 10,
         "type": "timeseries",
         "title": "How the scores moved",
         "description": "From 1 to 5. A line across marks when a metric was added or began to be counted in a new way: a jump there needn't come from the work.",
         "gridPos": {
           "x": 0,
-          "y": 12,
+          "y": 23,
           "w": 24,
           "h": 10
         },
@@ -975,7 +1056,7 @@
         "title": "Last counted",
         "gridPos": {
           "x": 0,
-          "y": 22,
+          "y": 33,
           "w": 24,
           "h": 3
         },
@@ -1025,7 +1106,7 @@
         "description": "How long the factory worked for each of our nine principles in each hour. A step counts in the hour it started, for the principle (the field Pillar) of its issue or of the nearest issue above that has one.",
         "gridPos": {
           "x": 0,
-          "y": 25,
+          "y": 36,
           "w": 12,
           "h": 12
         },
@@ -1175,7 +1256,7 @@
         "description": "The hours of the graph beside it, added up. Time that a step waited for a machine counts too.",
         "gridPos": {
           "x": 12,
-          "y": 25,
+          "y": 36,
           "w": 12,
           "h": 12
         },

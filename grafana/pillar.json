@@ -330,12 +330,12 @@
         "id": 3,
         "type": "timeseries",
         "title": "How its metrics moved",
-        "description": "A line across marks when a metric was added or began to be counted in a new way, which starts a line of its own.",
+        "description": "The share of good cases in seven days, for each metric. The dashed lines are where the score changes: from 20% it is 2, from 50% 3, from 80% 4 and from 95% 5. A metric with fewer than five cases has no line. A line across marks when a metric was added or began to be counted in a new way, which starts a line of its own.",
         "gridPos": {
           "x": 0,
           "y": 11,
           "w": 24,
-          "h": 9
+          "h": 11
         },
         "datasource": {
           "type": "prometheus",
@@ -348,7 +348,7 @@
               "type": "prometheus",
               "uid": "grafanacloud-prom"
             },
-            "expr": "last_over_time(pillar_metric_score{pillar=\"${pillar:raw}\"}[36h])",
+            "expr": "last_over_time(pillar_metric_good_cases{pillar=\"${pillar:raw}\"}[36h]) / last_over_time(pillar_metric_all_cases{pillar=\"${pillar:raw}\"}[36h]) and last_over_time(pillar_metric_all_cases{pillar=\"${pillar:raw}\"}[36h]) >= 5",
             "legendFormat": "{{metric}}",
             "interval": "1h"
           }
@@ -356,15 +356,42 @@
         "fieldConfig": {
           "defaults": {
             "min": 0,
-            "max": 5.2,
-            "decimals": 1,
-            "unit": "none",
+            "max": 1,
+            "decimals": 0,
+            "unit": "percentunit",
             "custom": {
               "lineWidth": 2,
-              "lineInterpolation": "stepAfter",
+              "lineInterpolation": "linear",
               "showPoints": "never",
               "spanNulls": false,
-              "axisSoftMin": 1
+              "thresholdsStyle": {
+                "mode": "dashed"
+              }
+            },
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {
+                  "value": null,
+                  "color": "transparent"
+                },
+                {
+                  "value": 0.2,
+                  "color": "#c2570c"
+                },
+                {
+                  "value": 0.5,
+                  "color": "#8a6d00"
+                },
+                {
+                  "value": 0.8,
+                  "color": "#2e7d32"
+                },
+                {
+                  "value": 0.95,
+                  "color": "#2e7d32"
+                }
+              ]
             }
           },
           "overrides": []
@@ -376,7 +403,7 @@
           },
           "tooltip": {
             "mode": "multi",
-            "sort": "asc"
+            "sort": "desc"
           }
         }
       }
