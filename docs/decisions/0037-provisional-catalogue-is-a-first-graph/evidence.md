@@ -12,6 +12,7 @@ A script read the 31 entities of loom, tackler and temple as they are, and made 
   word "weave". So links between decisions and things have to be written; they can't be read out of today's text.
 
 ## Not explored
+- **Other formats.** Backstage's was kept because it exists and is widely used, not because it was compared with others.
 - **How other knowledge joins.** Backstage's format has kinds for services and resources, and none for a decision, a spec
   or an issue. Whether it can be stretched to them, or they keep their own form and only the index joins them, is open.
 - **Other forms of graph.** RDF with a query language, a graph database and an embedded database were thought of, not
