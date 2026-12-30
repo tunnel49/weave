@@ -39,8 +39,10 @@ says what it would open.
 
 - **To add a repo**, name it in `renovate/config.json5` and in the workflow.
 - **A tool pinned by hand** is updated when its version and its SHA-256 are on two lines after each other, as `DENO_VERSION` and
-  `DENO_SHA256` are in loom, and it has an entry under `customManagers`.
-- **Not updated:** jq in the agent's image, the images named in Go code, Go in tackler's `install-toolchain`, and what comes from npm.
+  `DENO_SHA256` are in loom, with a comment above them that names its repo on GitHub:
+  `# renovate: datasource=github-release-attachments depName=denoland/deno`. Nothing has to be added here.
+- **Not updated:** Rust in the agent's image, the images named in Go code, Go in tackler's `install-toolchain`, and what comes
+  from npm.
 - **Its App** is `tunnel49-weave-renovate`, with the permissions in `renovate/app.json` and no private key. Made once by hand with
   [this filled-in form](https://github.com/organizations/tunnel49/settings/apps/new?name=tunnel49-weave-renovate&url=https%3A%2F%2Fgithub.com%2Ftunnel49%2Fweave&description=Weave%20renovate%3A%20opens%20pull%20requests%20that%20update%20dependencies&public=false&webhook_active=false&checks=read&contents=write&pull_requests=write&statuses=write&vulnerability_alerts=read&workflows=write),
   a policy `weave/renovate` under **Credentials** → **Workload federation** (this repo, `main`, `.github/workflows/renovate.yaml`, the
