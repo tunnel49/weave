@@ -1,5 +1,5 @@
-// What Renovate updates, in all our repositories (.github/workflows/renovate.yaml). The repositories have no
-// configuration of their own. Options: https://docs.renovatebot.com/configuration-options/
+// What Renovate updates, in all our repositories (.github/workflows/renovate.yaml). A repository may add what
+// holds for it alone in a renovate.json5 of its own. Options: https://docs.renovatebot.com/configuration-options/
 {
   repositories: ["tunnel49/loom", "tunnel49/tackler", "tunnel49/temple", "tunnel49/weave", "tunnel49/dialekt"],
   onboarding: false,
@@ -7,7 +7,8 @@
   // Commits are made through GitHub's API, so they are signed and carry the App's name.
   platformCommit: "enabled",
 
-  // Every title says chore: a fix has to close an issue, and in dialekt it makes a release.
+  // Titles say chore, since a fix has to close an issue. A repository that releases its libraries may say fix for those,
+  // in a renovate.json5 of its own.
   ignorePresets: [":semanticPrefixFixDepsChoreOthers"],
   extends: ["config:recommended", ":disableDependencyDashboard", "helpers:pinGitHubActionDigests"],
 
