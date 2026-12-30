@@ -34,9 +34,10 @@ any other, but nobody has checked that it is the best one.
   questions about the supply chain. [0029](0029-no-npm-and-what-we-fetch/adr.md)
 - **Keeping dependencies up to date, or pinning a version by hand:** Renovate, run by ourselves.
   [0022](0022-renovate-for-dependencies/adr.md)
-- **Provisional. Adding a service, an App or a cloud resource, saying what holds for a repo, or choosing where
-  knowledge or documentation goes:** the catalogue is the first step to one knowledge graph, from which what people browse
-  is generated.
+- **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
+  catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
+- **Provisional. Asking what we have or what holds for it, or choosing where knowledge or documentation goes:** the
+  catalogue is the first step to one knowledge graph, from which what people browse is generated.
   [0037](0037-provisional-catalogue-is-a-first-graph/adr.md)
 - **Provisional. Testing Behaviour:** scenarios run straight from the spec, with a small runner of our own.
   [0021](0021-provisional-own-spec-runner/adr.md)

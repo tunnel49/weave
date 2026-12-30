@@ -1,5 +1,3 @@
-Replaced by [0037](../0037-provisional-catalogue-is-a-first-graph/adr.md), 2026-12-30.
-
 # Provisional: repos describe themselves in Backstage's catalogue format
 
 **Decided:** what a repo consists of is described in Backstage's own format, without additions to its layout: a
