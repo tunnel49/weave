@@ -1,7 +1,7 @@
 // What Renovate updates, in all our repositories (.github/workflows/renovate.yaml). The repositories have no
 // configuration of their own. Options: https://docs.renovatebot.com/configuration-options/
 {
-  repositories: ["tunnel49/loom", "tunnel49/tackler", "tunnel49/temple", "tunnel49/weave", "tunnel49/dialekt"],
+  repositories: ["tunnel49/loom", "tunnel49/tackler", "tunnel49/temple", "tunnel49/weave", "tunnel49/dialekt", "tunnel49/loom-e2e"],
   onboarding: false,
   requireConfig: "optional",
   // Commits are made through GitHub's API, so they are signed and carry the App's name.
@@ -9,7 +9,9 @@
 
   // Every title says chore: a fix has to close an issue, and in dialekt it makes a release.
   ignorePresets: [":semanticPrefixFixDepsChoreOthers"],
-  extends: ["config:recommended", ":disableDependencyDashboard", "helpers:pinGitHubActionDigests"],
+  // An action is pinned to a commit, with its exact version beside it ("# v7.0.1"). With only "# v7" there, a new commit
+  // would come without saying which version it is.
+  extends: ["config:recommended", ":disableDependencyDashboard", "helpers:pinGitHubActionDigestsToSemver"],
 
   // npm is left out: nothing of ours runs it (decision 0029).
   enabledManagers: ["cargo", "custom.regex", "deno", "dockerfile", "github-actions", "gomod", "rust-toolchain", "terraform"],

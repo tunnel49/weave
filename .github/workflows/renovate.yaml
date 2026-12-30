@@ -57,7 +57,7 @@ jobs:
         with:
           client-id: ${{ env.RENOVATE_CLIENT_ID }}
           owner: ${{ github.repository_owner }}
-          repositories: loom,tackler,temple,weave,dialekt
+          repositories: loom,tackler,temple,weave,dialekt,loom-e2e
 
       - name: Run Renovate
         env:
