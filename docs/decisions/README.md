@@ -36,18 +36,25 @@ any other, but nobody has checked that it is the best one.
   [0022](0022-renovate-for-dependencies/adr.md)
 - **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
   catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
+- **Provisional. Asking what we have or what holds for it, or choosing where knowledge or documentation goes:** the
+  catalogue is the first step to one knowledge graph, from which what people browse is generated.
+  [0037](0037-provisional-catalogue-is-a-first-graph/adr.md)
 - **Provisional. Testing Behaviour:** scenarios run straight from the spec, with a small runner of our own.
   [0021](0021-provisional-own-spec-runner/adr.md)
 - **Provisional. Changing which issues are on which GitHub Project:** Goals, Themes and Ideas get one of their
   own. [0023](0023-provisional-project-for-direction/adr.md)
 - **Adding a setting that differs between organizations or environments, or a GitHub variable:** it goes in
   a file on the protected branch `environment`. [0011](0011-settings-on-environment-branch/adr.md)
+- **Using a setting in a second repo, or adding one that several repos use:** it is on weave's branch `environment`, and a job
+  takes it by name. [0036](0036-shared-settings-in-weave/adr.md)
 - **Giving a workflow a secret, token or key:** it lives in Google Secret Manager, and the job reads it through
   its Google sign-in. [0012](0012-secrets-in-google-secret-manager/adr.md)
 - **Proposing a change to a spec, approving a Task, or starting a build:** the Change is in the Task's text, `/approve`
   on the Task has it signed, and the build works from the signed copy. [0035](0035-an-approved-task-is-signed/adr.md)
 - **Writing specs, or choosing how changes to them are described or checked:** our own format, for single
   scenarios, with our own check and merge in place of OpenSpec. [0030](0030-our-own-spec-format/adr.md)
+- **Writing the test code of a scenario, or a fake for one:** the code under test does the work, test code only sets up
+  and looks, and the real thing is used where it's cheap enough. [0038](0038-scenarios-run-the-real-code/adr.md)
 - **Needing a sentence that our specification language doesn't have:** it gets a Task of its own first, and a person
   always reads it. [0033](0033-people-read-new-sentences/adr.md)
 - **Placing something on Google Cloud, or picking a zone:** what isn't redundant is kept together, in

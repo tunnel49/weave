@@ -47,9 +47,12 @@ jobs:
         with:
           persist-credentials: false
 
-      # They are on loom's branch `environment`, RENOVATE_CLIENT_ID among them.
+      # From this repo's branch `environment` (decision 0036).
       - name: This organization's settings
         uses: tunnel49/loom/.github/actions/settings@main
+        with:
+          from: weave
+          names: RENOVATE_CLIENT_ID
 
       # The repositories are those in renovate/config.json5.
       - name: Sign in to GitHub as the App

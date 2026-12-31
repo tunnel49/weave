@@ -48,7 +48,7 @@ an Apply in [tackler](https://github.com/tunnel49/tackler/blob/main/config/weave
   [this filled-in form](https://github.com/organizations/tunnel49/settings/apps/new?name=tunnel49-weave-renovate&url=https%3A%2F%2Fgithub.com%2Ftunnel49%2Fweave&description=Weave%20renovate%3A%20opens%20pull%20requests%20that%20update%20dependencies&public=false&webhook_active=false&checks=read&contents=write&pull_requests=write&statuses=write&vulnerability_alerts=read&workflows=write),
   a policy `weave/renovate` under **Credentials** → **Workload federation** (this repo, `main`, `.github/workflows/renovate.yaml`, the
   events `schedule` and `workflow_dispatch`), and an installation on all repositories. Its client ID is `RENOVATE_CLIENT_ID` in
-  [loom's settings](https://github.com/tunnel49/loom/blob/environment/settings.env).
+  [the settings](https://github.com/tunnel49/weave/blob/environment/settings.env) on this repo's branch `environment`.
 
 The repo is public. Changes follow
 [loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md). The check `pr-title` fails a pull
