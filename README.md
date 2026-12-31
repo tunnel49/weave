@@ -28,7 +28,9 @@ Opening or refreshing the page takes 2 of those, and 2 searches that GitHub coun
 from `main` itself, so a merge changes the dashboard. They show the traces that loom's builds send
 ([what is in them](https://github.com/tunnel49/loom/blob/main/openspec/specs/runs-in-grafana/spec.md)), and `pillars.json`
 and `pillar.json` show the scores of the nine principles, which loom counts once a day
-([how](https://github.com/tunnel49/weave/issues/85)). `pillars.json` also shows how long the factory worked for each. A dashboard's name in Grafana's addresses is its `metadata.name`.
+([how](https://github.com/tunnel49/weave/issues/85)). `pillars.json` also shows how long the factory worked for each.
+`renovate.json` shows the runs of Renovate, the updates they opened and their warnings, from the log described below. A
+dashboard's name in Grafana's addresses is its `metadata.name`.
 
 ## Updates of dependencies
 "Update · Dependencies" (`.github/workflows/renovate.yaml`) runs [Renovate](https://docs.renovatebot.com/) every Monday, for the
