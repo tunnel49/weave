@@ -21,6 +21,7 @@ touch the disk, because it is a main source of slow and flaky tests, and real fi
 
 **Look again when** scenarios that use the real thing turn out slow or flaky.
 
-**Evidence:** 2026-12-31. Nothing tried. Raised by
-[dialekt#122](https://github.com/tunnel49/dialekt/issues/122), whose scenarios would have the test code do a deletion, and
-[dialekt#124](https://github.com/tunnel49/dialekt/issues/124), where "writes nothing" passed whatever the command did.
+**Evidence:** 2026-12-31. All tests passed when [dialekt#124](https://github.com/tunnel49/dialekt/issues/124) was tried with
+real folders. It was raised there and in [dialekt#122](https://github.com/tunnel49/dialekt/issues/122), where a check
+could pass whatever the command did. [Aruba](https://github.com/cucumber/aruba) and
+[Cargo's tests](https://rust-lang.github.io/cargo/contrib/tests/writing.html) also write real files.
