@@ -6,6 +6,7 @@ in a temporary folder, and otherwise a fake that behaves like it
 ([0026](../0026-the-core-has-no-configuration/adr.md)).
 
 **For your Change**
+- Test code never makes up a part of the outcome, not even the text that "stays as it was" after an error.
 - If test code would have to write or delete what the code only returned, move that step into the code the
   scenario reaches.
 - A map of names and texts is a fake only if the code under test writes and deletes in it, as on the real thing.
@@ -21,4 +22,5 @@ touch the disk, because it is a main source of slow and flaky tests, and real fi
 **Look again when** scenarios that use the real thing turn out slow or flaky.
 
 **Evidence:** 2026-12-31. Nothing tried. Raised by
-[dialekt#122](https://github.com/tunnel49/dialekt/issues/122), whose scenarios would have the test code do a deletion.
+[dialekt#122](https://github.com/tunnel49/dialekt/issues/122), whose scenarios would have the test code do a deletion, and
+[dialekt#124](https://github.com/tunnel49/dialekt/issues/124), where "writes nothing" passed whatever the command did.
