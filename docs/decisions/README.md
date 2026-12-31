@@ -53,6 +53,8 @@ any other, but nobody has checked that it is the best one.
   on the Task has it signed, and the build works from the signed copy. [0035](0035-an-approved-task-is-signed/adr.md)
 - **Writing specs, or choosing how changes to them are described or checked:** our own format, for single
   scenarios, with our own check and merge in place of OpenSpec. [0030](0030-our-own-spec-format/adr.md)
+- **Writing the test code of a scenario, or a fake for one:** the code under test does the work, test code only sets up
+  and looks, and the real thing is used where it's cheap enough. [0038](0038-scenarios-run-the-real-code/adr.md)
 - **Needing a sentence that our specification language doesn't have:** it gets a Task of its own first, and a person
   always reads it. [0033](0033-people-read-new-sentences/adr.md)
 - **Placing something on Google Cloud, or picking a zone:** what isn't redundant is kept together, in
