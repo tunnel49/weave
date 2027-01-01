@@ -36,6 +36,8 @@ any other, but nobody has checked that it is the best one.
   [0022](0022-renovate-for-dependencies/adr.md)
 - **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
   catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
+- **Adding a system, or choosing where its metrics, logs or traces go:** telemetry from every system is available in one
+  place, Grafana Cloud, sent there or read where it is. [0039](0039-telemetry-available-in-grafana-cloud/adr.md)
 - **Provisional. Asking what we have or what holds for it, or choosing where knowledge or documentation goes:** the
   catalogue is the first step to one knowledge graph, from which what people browse is generated.
   [0037](0037-provisional-catalogue-is-a-first-graph/adr.md)
