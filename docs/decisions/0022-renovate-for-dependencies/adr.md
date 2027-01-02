@@ -7,7 +7,7 @@ this repo's Actions, for all of them, with a GitHub App of its own
 **For your Change**
 - Don't turn on Dependabot's version updates in a repo.
 - A version pinned by hand, with its checksum, is written so that a pattern can find both.
-- It opens pull requests and merges none.
+- Which of its pull requests merge without a person is in [0040](../0040-small-updates-merge-by-themselves/adr.md).
 - Every new release waits 7 days. An urgent security fix is made by hand, and may skip the wait
   ([conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md#new-dependencies)).
 - Its App needs a way to sign in that follows [0012](../0012-secrets-in-google-secret-manager/adr.md).

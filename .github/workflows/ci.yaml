@@ -1,0 +1,27 @@
+# ci: weave's own check on every pull request. It reads the pull request's own files only: no secrets, and no token
+# beyond reading the contents. The ruleset is to require the job by its name, ci (tunnel49/weave#143).
+name: "Check · Rust"
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The version is in rust-toolchain.toml.
+      - name: Rust
+        run: rustup toolchain install
+      - name: Rust files are formatted
+        run: cargo fmt --all --check
+      - name: Rust lints
+        run: cargo clippy --locked --workspace --all-targets -- --deny warnings
+      - name: Rust tests
+        run: cargo test --locked --workspace

@@ -1,0 +1,12 @@
+{
+  "name": "tunnel49-weave-approve",
+  "url": "https://github.com/tunnel49/weave",
+  "description": "Weave approve: approves small updates of dependencies, which then merge once their tests pass",
+  "public": false,
+  "default_permissions": {
+    "contents": "write",
+    "metadata": "read",
+    "pull_requests": "write"
+  },
+  "default_events": []
+}
