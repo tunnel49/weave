@@ -41,6 +41,8 @@
   // Security fixes come together and don't count towards the three.
   vulnerabilityAlerts: { groupName: "security fixes", commitMessageSuffix: "", minimumReleaseAge: "7 days" },
   packageRules: [
+    // The same table for every kind of package: "config:recommended" has another one for Go and npm. The columns are below.
+    { matchPackageNames: ["*"], prBodyColumns: ["Package", "Update", "Change", "Released", "Confidence"] },
     { matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest"], groupName: "dependencies" },
     { matchManagers: ["github-actions"], groupName: "GitHub Actions" },
     { matchDatasources: ["terraform-provider"], registryUrls: ["https://registry.opentofu.org"] },
@@ -125,7 +127,7 @@
   ],
 
   // Titles and descriptions as loom's docs/conventions.md has them. A title may have 60 characters, so it has no verb, and a
-  // package's name loses its host. No release notes: the description becomes the commit's message.
+  // package's name loses its host.
   semanticCommits: "enabled",
   semanticCommitType: "chore",
   semanticCommitScope: "deps",
@@ -134,9 +136,13 @@
   // A group that also pins something is titled by its name, not "pin dependencies".
   pin: { commitMessageAction: "", group: { commitMessageTopic: "{{{groupName}}}" } },
   pinDigest: { commitMessageAction: "", group: { commitMessageTopic: "{{{groupName}}}" } },
-  fetchChangeLogs: "off",
-  // Left out of the description are Renovate's notes (the full text of every security hole) and its box for a new try: both
-  // hold a line "---", and pr-title reads nothing after the last one.
-  prBodyColumns: ["Package", "Update", "Change"],
-  prBodyTemplate: "## What\n\n{{{table}}}{{{warnings}}}\n\n## Why\n\nOld versions miss fixes, security fixes among them. Part of tunnel49/weave#68.\n\n## How\n\nMade by Renovate with `renovate/config.json5` in tunnel49/weave. A new version is at least 7 days old. An action that only gets a digest stays at the version it has.\n\n## Testing\n\nThis repository's own checks.\n\nRefs: tunnel49/weave#68",
+  prBodyDefinitions: {
+    Released: "{{{replace 'T.*' '' releaseTimestamp}}}",
+    // How the update went for others. Renovate's makers know it for packages of Go and npm, not for actions, images and Rust.
+    Confidence: "{{#if (or (equals datasource 'go') (equals datasource 'npm'))}}![confidence](https://developer.mend.io/api/mc/badges/confidence/{{datasource}}/{{replace '/' '%2f' packageName}}/{{{currentVersion}}}/{{{newVersion}}}?slim=true){{/if}}",
+  },
+  // The release notes come after a last line "---", where pr-title stops reading. Such a line in the notes themselves gets
+  // a space at its end, so that it isn't the last one. Left out are Renovate's own notes (the full text of every security
+  // hole) and its box for a new try.
+  prBodyTemplate: "## What\n\n{{{table}}}{{{warnings}}}\n\n## Why\n\nOld versions miss fixes, security fixes among them. Part of tunnel49/weave#68.\n\n## How\n\nMade by Renovate with `renovate/config.json5` in tunnel49/weave. A new version is at least 7 days old. An action that only gets a digest stays at the version it has.\n\n## Testing\n\nThis repository's own checks.\n\nRefs: tunnel49/weave#68{{#if changelogs}}\n\n---\n\n{{{replace '(?m)^---\\r?$' '--- ' (replace '^\\s*---' '' changelogs)}}}{{/if}}",
 }
