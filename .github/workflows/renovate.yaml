@@ -1,4 +1,4 @@
-# renovate — opens pull requests that update dependencies in our repositories, once a week, with Renovate
+# renovate — opens pull requests that update dependencies in our repositories, once a day, with Renovate
 # (decision 0022). What it updates, and in which repositories: renovate/config.json5.
 #
 # Every pull request needs an approval, and GitHub merges none without it. The job `approve` gives it to those that Renovate
@@ -25,7 +25,7 @@ name: "Update · Dependencies"
 on:
   schedule:
     # Not on the hour, when GitHub delays schedules most.
-    - cron: "37 4 * * 1"
+    - cron: "37 4 * * *"
   workflow_dispatch:
     inputs:
       dry-run:

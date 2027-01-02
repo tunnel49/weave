@@ -23,4 +23,5 @@ green ([weave#116](https://github.com/tunnel49/weave/issues/116)).
 **Look again when** a bad update got through, or tackler or a repo without tests gets many updates.
 
 **Evidence:** 2027-01-02, how others do it ([Renovate](https://docs.renovatebot.com/key-concepts/automerge/)) and what the
-rule gives for our 13 updates so far, in weave#116. No merge has been tried yet.
+rule gives for our 13 updates so far, in weave#116. GitHub counts the App's approval: seen the same day on
+[dialekt PR 131](https://github.com/tunnel49/dialekt/pull/131).

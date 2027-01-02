@@ -33,7 +33,7 @@ and `pillar.json` show the scores of the nine principles, which loom counts once
 dashboard's name in Grafana's addresses is its `metadata.name`.
 
 ## Updates of dependencies
-"Update · Dependencies" (`.github/workflows/renovate.yaml`) runs [Renovate](https://docs.renovatebot.com/) every Monday, for the
+"Update · Dependencies" (`.github/workflows/renovate.yaml`) runs [Renovate](https://docs.renovatebot.com/) every day, for the
 repos named in `renovate/config.json5`. In each it opens a few pull requests: one with the small updates, one for GitHub's
 actions, one per new major version, and one with security fixes. In loom, dialekt and loom-e2e the small updates merge by themselves once
 the required checks are green: Renovate switches on auto-merge, and the job `approve` approves them
