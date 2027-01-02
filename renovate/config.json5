@@ -78,53 +78,19 @@
     { matchPackageNames: ["tunnel49/**", "tackler/github"], enabled: false },
   ],
 
-  // Tools pinned by hand: a version, and the SHA-256 of the file on that release's page on the next line. The page is
-  // found by its tag, which has a "v" that our files leave out, so each entry adds it and says how to write both lines back.
+  // Tools pinned by hand: a version and, on the next line, the SHA-256 of a file on that release's page on GitHub. The
+  // comment above them says which tool it is: "# renovate: datasource=github-release-attachments depName=<owner>/<repository>".
+  // Renovate's ready-made patterns for such comments (customManagers:*Versions) leave the SHA-256 as it was.
   customManagers: [
     {
       customType: "regex",
-      managerFilePatterns: ["/^images/.+/Containerfile$/"],
-      matchStrings: ['ARG DENO_VERSION=(?<version>[0-9.]+)(?<indentation>\\s+)ARG DENO_SHA256=(?<currentDigest>[0-9a-f]{64})'],
-      depNameTemplate: "denoland/deno",
-      datasourceTemplate: "github-release-attachments",
-      currentValueTemplate: "v{{{version}}}",
-      autoReplaceStringTemplate: 'ARG DENO_VERSION={{{replace "^v" "" newValue}}}{{{indentation}}}ARG DENO_SHA256={{{newDigest}}}',
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^scripts/.+\\.sh$/"],
-      matchStrings: ['DENO_VERSION=(?<version>[0-9.]+)(?<indentation>\\s+)DENO_SHA256=(?<currentDigest>[0-9a-f]{64})'],
-      depNameTemplate: "denoland/deno",
-      datasourceTemplate: "github-release-attachments",
-      currentValueTemplate: "v{{{version}}}",
-      autoReplaceStringTemplate: 'DENO_VERSION={{{replace "^v" "" newValue}}}{{{indentation}}}DENO_SHA256={{{newDigest}}}',
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^\\.github/.+\\.yaml$/"],
-      matchStrings: ['TOFU_VERSION: "(?<version>[0-9.]+)"(?<indentation>\\s+)TOFU_SHA256: (?<currentDigest>[0-9a-f]{64})( +# tofu_[0-9.]+_linux_amd64\\.tar\\.gz)?'],
-      depNameTemplate: "opentofu/opentofu",
-      datasourceTemplate: "github-release-attachments",
-      currentValueTemplate: "v{{{version}}}",
-      autoReplaceStringTemplate: 'TOFU_VERSION: "{{{replace "^v" "" newValue}}}"{{{indentation}}}TOFU_SHA256: {{{newDigest}}}   # tofu_{{{replace "^v" "" newValue}}}_linux_amd64.tar.gz',
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^\\.github/.+\\.yaml$/"],
-      matchStrings: ['ACTIONLINT_VERSION: (?<version>[0-9.]+)(?<indentation>\\s+)ACTIONLINT_SHA256: (?<currentDigest>[0-9a-f]{64})'],
-      depNameTemplate: "rhysd/actionlint",
-      datasourceTemplate: "github-release-attachments",
-      currentValueTemplate: "v{{{version}}}",
-      autoReplaceStringTemplate: 'ACTIONLINT_VERSION: {{{replace "^v" "" newValue}}}{{{indentation}}}ACTIONLINT_SHA256: {{{newDigest}}}',
-    },
-    {
-      customType: "regex",
-      managerFilePatterns: ["/^\\.github/.+\\.yaml$/"],
-      matchStrings: ['TEMPORAL_VERSION: (?<version>[0-9.]+)(?<indentation>\\s+)TEMPORAL_SHA256: (?<currentDigest>[0-9a-f]{64})'],
-      depNameTemplate: "temporalio/cli",
-      datasourceTemplate: "github-release-attachments",
-      currentValueTemplate: "v{{{version}}}",
-      autoReplaceStringTemplate: 'TEMPORAL_VERSION: {{{replace "^v" "" newValue}}}{{{indentation}}}TEMPORAL_SHA256: {{{newDigest}}}',
+      managerFilePatterns: ["/(^|/)Containerfile$/", "/\\.sh$/", "/^\\.github/.+\\.yaml$/"],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)( versioning=(?<versioning>\\S+))?\\s+(ARG )?\\w+_VERSION(=|: )"?(?<version>[^\\s"]+)"?\\s+(ARG )?\\w+_SHA256(=|: )(?<currentDigest>[0-9a-f]{64})( +#.*)?',
+      ],
+      // A release is found by its tag, which has a "v" that our files leave out.
+      currentValueTemplate: '{{{replace "^([0-9])" "v$1" version}}}',
+      autoReplaceStringTemplate: '{{{replace currentDigest newDigest (replace (replace "^v" "" currentValue) (replace "^v" "" newValue) replaceString)}}}',
     },
     // Renovate's own container, in renovate.yaml.
     {
