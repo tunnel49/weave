@@ -76,7 +76,7 @@ jobs:
           # What is on the run's page, as JSON for the job `log`.
           LOG_FILE: /log/renovate.ndjson
           LOG_FILE_LEVEL: info
-          IMAGE: docker.io/renovate/renovate:45.47.3@sha256:e7d8d757b5638921e429fb76f7e4bb36ce6b34b7ff737ab028cac272997405a5
+          IMAGE: docker.io/renovate/renovate:45.54.4@sha256:c9d00aff77ff86fa1660b6b3eadee6e34615da03761286c9a70a9675bb680256
         run: |
           [ -n "$RENOVATE_DRY_RUN" ] || unset RENOVATE_DRY_RUN
           mkdir -m 777 "$RUNNER_TEMP/log" # Renovate's container has a user of its own
