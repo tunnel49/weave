@@ -1,0 +1,23 @@
+# approve-task: a Task shows how to approve it, and one that is approved in a comment is signed. Only starts loom's workflow,
+# which reads the Task, the comment and its author itself, and decides what is signed (tunnel49/loom#839).
+# An App for the whole organization takes over from this file (tunnel49/loom#1074).
+name: "Agent · Approve a Task"
+on:
+  issues:
+    types: [opened, edited, typed]
+  issue_comment:
+    types: [created]
+permissions: {}
+jobs:
+  approve-task:
+    if: ${{ !github.event.issue.pull_request && (github.event_name == 'issues' || contains(github.event.comment.body, '/approve')) }}
+    permissions:
+      contents: read
+      issues: write # the comment on the Task
+      id-token: write # the certificate of the signature
+      attestations: write # keep the signature with this repository
+    uses: tunnel49/loom/.github/workflows/approve-task.yaml@main
+    with:
+      repository: ${{ github.repository }}
+      issue: ${{ github.event.issue.number }}
+      comment: ${{ github.event.comment.id }}

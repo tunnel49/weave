@@ -1,0 +1,658 @@
+{
+  "apiVersion": "dashboard.grafana.app/v1",
+  "kind": "Dashboard",
+  "metadata": {
+    "name": "renovate"
+  },
+  "spec": {
+    "title": "Updates of dependencies",
+    "time": {
+      "from": "now-14d",
+      "to": "now"
+    },
+    "refresh": "",
+    "schemaVersion": 41,
+    "links": [
+      {
+        "title": "Runs on GitHub",
+        "type": "link",
+        "url": "https://github.com/tunnel49/weave/actions/workflows/renovate.yaml",
+        "targetBlank": true
+      }
+    ],
+    "panels": [
+      {
+        "id": 1,
+        "type": "table",
+        "title": "Runs",
+        "description": "Each run of Renovate, from the last line of its log. A run that is only shown writes nothing.",
+        "gridPos": {
+          "x": 0,
+          "y": 0,
+          "w": 24,
+          "h": 8
+        },
+        "datasource": {
+          "type": "loki",
+          "uid": "grafanacloud-logs"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "loki",
+              "uid": "grafanacloud-logs"
+            },
+            "queryType": "range",
+            "expr": "{service_name=\"renovate\"} | event=\"run ended\"",
+            "maxLines": 1000
+          }
+        ],
+        "transformations": [
+          {
+            "id": "extractFields",
+            "options": {
+              "source": "labels",
+              "format": "json",
+              "replace": false,
+              "keepTime": false
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "names": [
+                  "Time",
+                  "result",
+                  "trigger",
+                  "dry_run",
+                  "url"
+                ]
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "indexByName": {
+                "Time": 0,
+                "result": 1,
+                "trigger": 2,
+                "dry_run": 3,
+                "url": 4
+              },
+              "renameByName": {
+                "Time": "When",
+                "result": "Result",
+                "trigger": "Started by",
+                "dry_run": "Only shown",
+                "url": "Run"
+              }
+            }
+          }
+        ],
+        "options": {
+          "showHeader": true,
+          "cellHeight": "sm",
+          "sortBy": [
+            {
+              "displayName": "When",
+              "desc": true
+            }
+          ]
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "left",
+              "filterable": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "When"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "dateTimeAsIso"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 170
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Result"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 130
+                },
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "color-text"
+                  }
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "success": {
+                          "text": "succeeded",
+                          "color": "green",
+                          "index": 0
+                        },
+                        "failure": {
+                          "text": "failed",
+                          "color": "red",
+                          "index": 1
+                        },
+                        "cancelled": {
+                          "text": "cancelled",
+                          "color": "orange",
+                          "index": 2
+                        },
+                        "skipped": {
+                          "text": "skipped",
+                          "color": "orange",
+                          "index": 3
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Started by"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 130
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "schedule": {
+                          "text": "the schedule",
+                          "index": 0
+                        },
+                        "workflow_dispatch": {
+                          "text": "a person",
+                          "index": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Only shown"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 110
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "true": {
+                          "text": "yes",
+                          "index": 0
+                        },
+                        "false": {
+                          "text": "no",
+                          "index": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Run"
+              },
+              "properties": [
+                {
+                  "id": "links",
+                  "value": [
+                    {
+                      "title": "Open the run on GitHub",
+                      "url": "${__value.raw}",
+                      "targetBlank": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "type": "table",
+        "title": "Updates that a run opened or changed",
+        "description": "A line for each branch or pull request that Renovate made or changed, or would have in a run that is only shown.",
+        "gridPos": {
+          "x": 0,
+          "y": 8,
+          "w": 24,
+          "h": 12
+        },
+        "datasource": {
+          "type": "loki",
+          "uid": "grafanacloud-logs"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "loki",
+              "uid": "grafanacloud-logs"
+            },
+            "queryType": "range",
+            "expr": "{service_name=\"renovate\"} |~ \"^(Branch |PR |DRY-RUN: Would (commit|create|update) )\"",
+            "maxLines": 1000
+          }
+        ],
+        "transformations": [
+          {
+            "id": "extractFields",
+            "options": {
+              "source": "labels",
+              "format": "json",
+              "replace": false,
+              "keepTime": false
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "names": [
+                  "Time",
+                  "repository",
+                  "branch",
+                  "Line",
+                  "dry_run"
+                ]
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "indexByName": {
+                "Time": 0,
+                "repository": 1,
+                "branch": 2,
+                "Line": 3,
+                "dry_run": 4
+              },
+              "renameByName": {
+                "Time": "When",
+                "repository": "Repository",
+                "branch": "Branch",
+                "Line": "What",
+                "dry_run": "Only shown"
+              }
+            }
+          }
+        ],
+        "options": {
+          "showHeader": true,
+          "cellHeight": "sm",
+          "sortBy": [
+            {
+              "displayName": "When",
+              "desc": true
+            }
+          ]
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "left",
+              "filterable": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "When"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "dateTimeAsIso"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 170
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Repository"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 190
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Only shown"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 110
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "value",
+                      "options": {
+                        "true": {
+                          "text": "yes",
+                          "index": 0
+                        },
+                        "false": {
+                          "text": "no",
+                          "index": 1
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Branch"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 380
+                },
+                {
+                  "id": "links",
+                  "value": [
+                    {
+                      "title": "Open its pull request on GitHub",
+                      "url": "https://github.com/${__data.fields.Repository}/pulls?q=head%3A${__value.raw}",
+                      "targetBlank": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "What"
+              },
+              "properties": [
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "regex",
+                      "options": {
+                        "pattern": "^DRY-RUN: Would commit files to branch .*",
+                        "result": {
+                          "text": "Would change the branch",
+                          "index": 0
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "type": "table",
+        "title": "Warnings and errors",
+        "description": "What Renovate warned of or failed at, with everything it said about it. Hover over a text to read all of it.",
+        "gridPos": {
+          "x": 0,
+          "y": 20,
+          "w": 24,
+          "h": 10
+        },
+        "datasource": {
+          "type": "loki",
+          "uid": "grafanacloud-logs"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "loki",
+              "uid": "grafanacloud-logs"
+            },
+            "queryType": "range",
+            "expr": "{service_name=\"renovate\"} | severity_text=~\"WARN|ERROR\"",
+            "maxLines": 1000
+          }
+        ],
+        "transformations": [
+          {
+            "id": "extractFields",
+            "options": {
+              "source": "labels",
+              "format": "json",
+              "replace": false,
+              "keepTime": false
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "include": {
+                "names": [
+                  "Time",
+                  "severity_text",
+                  "repository",
+                  "package_file",
+                  "Line",
+                  "url"
+                ]
+              }
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "indexByName": {
+                "Time": 0,
+                "severity_text": 1,
+                "repository": 2,
+                "package_file": 3,
+                "Line": 4,
+                "url": 5
+              },
+              "renameByName": {
+                "Time": "When",
+                "severity_text": "Level",
+                "repository": "Repository",
+                "package_file": "File",
+                "Line": "What",
+                "url": "Run"
+              }
+            }
+          }
+        ],
+        "options": {
+          "showHeader": true,
+          "cellHeight": "sm",
+          "sortBy": [
+            {
+              "displayName": "When",
+              "desc": true
+            }
+          ]
+        },
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "left",
+              "filterable": true
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "When"
+              },
+              "properties": [
+                {
+                  "id": "unit",
+                  "value": "dateTimeAsIso"
+                },
+                {
+                  "id": "custom.width",
+                  "value": 170
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Level"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 90
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Repository"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 190
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "File"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 240
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "What"
+              },
+              "properties": [
+                {
+                  "id": "custom.cellOptions",
+                  "value": {
+                    "type": "auto",
+                    "wrapText": true
+                  }
+                }
+              ]
+            },
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Run"
+              },
+              "properties": [
+                {
+                  "id": "custom.width",
+                  "value": 90
+                },
+                {
+                  "id": "displayName",
+                  "value": "Run"
+                },
+                {
+                  "id": "mappings",
+                  "value": [
+                    {
+                      "type": "regex",
+                      "options": {
+                        "pattern": ".+",
+                        "result": {
+                          "text": "open",
+                          "index": 0
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "links",
+                  "value": [
+                    {
+                      "title": "Open the run on GitHub",
+                      "url": "${__value.raw}",
+                      "targetBlank": true
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

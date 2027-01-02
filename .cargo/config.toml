@@ -1,0 +1,3 @@
+# `cargo update` and `cargo add` leave out a version until it has been public this long. Cargo.lock pins the hashes.
+[registry]
+global-min-publish-age = "14 days"
