@@ -3,7 +3,7 @@
 #
 # Every pull request needs an approval, and GitHub merges none without it. The job `approve` gives it to those that Renovate
 # switched auto-merge on for: small updates, in repositories whose behaviour tests have to pass before a merge (decision
-# 0040). GitHub then merges them once those are green. The rest waits for a person. It approves as an App of its own,
+# 0040), and of Renovate itself here. GitHub then merges them once those are green. The rest waits for a person. It approves as an App of its own,
 # tunnel49-weave-approve (renovate/approve-app.json), because GitHub lets nobody approve their own pull request.
 #
 # Both Apps trust this file on main, so any job here can be either of them. Never run an agent here.
@@ -120,7 +120,7 @@ jobs:
         with:
           client-id: ${{ env.RENOVATE_APPROVE_CLIENT_ID }}
           owner: ${{ github.repository_owner }}
-          repositories: loom,dialekt,loom-e2e
+          repositories: loom,dialekt,loom-e2e,weave
           permission-pull-requests: write
 
       - name: Approve what Renovate has set to merge
@@ -128,7 +128,7 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           APPROVER: ${{ steps.token.outputs.app-slug }}[bot]
           RENOVATE: tunnel49-weave-renovate[bot]
-          REPOSITORIES: tunnel49/loom tunnel49/dialekt tunnel49/loom-e2e
+          REPOSITORIES: tunnel49/loom tunnel49/dialekt tunnel49/loom-e2e tunnel49/weave
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         shell: bash # so that a pipe fails when any part of it does
         run: |

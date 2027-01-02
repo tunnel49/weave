@@ -7,7 +7,7 @@ weave holds what serves all of our repositories. Its parts don't depend on each 
 | Decisions | `docs/decisions/` | Those that bind more than one repository. [Its list](decisions/README.md) says when each applies |
 | Site | `site/` | [Presents Weave, and shows every change](../README.md#the-site). `pages.yaml` publishes it |
 | Dashboards | `grafana/` | [Grafana reads them from `main`](../README.md#the-dashboards) |
-| Updates of dependencies | `renovate/` | [Renovate opens pull requests every Monday](../README.md#updates-of-dependencies) |
+| Updates of dependencies | `renovate/` | [Renovate opens pull requests every day](../README.md#updates-of-dependencies) |
 | Shared settings | the branch `environment` | [What several repositories use](decisions/0036-shared-settings-in-weave/adr.md) |
 | Index of the service catalogue | `crates/catalogue` | Nothing yet. [The Story](https://github.com/tunnel49/weave/issues/142) says what it is for |
 
