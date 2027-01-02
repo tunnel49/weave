@@ -34,6 +34,8 @@ any other, but nobody has checked that it is the best one.
   questions about the supply chain. [0029](0029-no-npm-and-what-we-fetch/adr.md)
 - **Keeping dependencies up to date, or pinning a version by hand:** Renovate, run by ourselves.
   [0022](0022-renovate-for-dependencies/adr.md)
+- **Merging an update of a dependency, or adding a repo to Renovate:** small updates merge without a person where behaviour
+  tests have to pass before a merge. [0040](0040-small-updates-merge-by-themselves/adr.md)
 - **Provisional. Adding a service, an App or a cloud resource, or describing what a repo holds:** Backstage's
   catalogue format, as files only. [0020](0020-provisional-backstage-catalogue/adr.md)
 - **Adding a system, or choosing where its metrics, logs or traces go:** telemetry from every system is available in one

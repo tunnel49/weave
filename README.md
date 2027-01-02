@@ -35,7 +35,9 @@ dashboard's name in Grafana's addresses is its `metadata.name`.
 ## Updates of dependencies
 "Update · Dependencies" (`.github/workflows/renovate.yaml`) runs [Renovate](https://docs.renovatebot.com/) every Monday, for the
 repos named in `renovate/config.json5`. In each it opens a few pull requests: one with the small updates, one for GitHub's
-actions, one per new major version, and one with security fixes. It merges nothing. Every new version waits 7 days, a security
+actions, one per new major version, and one with security fixes. In loom, dialekt and loom-e2e the small updates merge by themselves once
+the required checks are green: Renovate switches on auto-merge, and the job `approve` approves them
+([0040](docs/decisions/0040-small-updates-merge-by-themselves/adr.md)). The rest waits for a person. Every new version waits 7 days, a security
 fix too: an urgent one is made by hand. **Run workflow** with "Only show what it would do" ticked writes nothing: the run's log
 says what it would open.
 
@@ -51,6 +53,10 @@ an Apply in [tackler](https://github.com/tunnel49/tackler/blob/main/config/weave
   a policy `weave/renovate` under **Credentials** → **Workload federation** (this repo, `main`, `.github/workflows/renovate.yaml`, the
   events `schedule` and `workflow_dispatch`), and an installation on all repositories. Its client ID is `RENOVATE_CLIENT_ID` in
   [the settings](https://github.com/tunnel49/weave/blob/environment/settings.env) on this repo's branch `environment`.
+- **The App that approves** is `tunnel49-weave-approve`, with the permissions in `renovate/approve-app.json` and no private key.
+  Made the same way with [this filled-in form](https://github.com/organizations/tunnel49/settings/apps/new?name=tunnel49-weave-approve&url=https%3A%2F%2Fgithub.com%2Ftunnel49%2Fweave&description=Weave%20approve%3A%20approves%20small%20updates%20of%20dependencies%2C%20which%20then%20merge%20once%20their%20tests%20pass&public=false&webhook_active=false&contents=write&pull_requests=write),
+  the same policy `weave/renovate`, and an installation on loom, dialekt and loom-e2e only. Its client ID is
+  `RENOVATE_APPROVE_CLIENT_ID`.
 
 The repo is public. Changes follow
 [loom's conventions](https://github.com/tunnel49/loom/blob/main/docs/conventions.md). The check `pr-title` fails a pull

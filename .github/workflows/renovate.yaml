@@ -1,7 +1,12 @@
 # renovate — opens pull requests that update dependencies in our repositories, once a week, with Renovate
 # (decision 0022). What it updates, and in which repositories: renovate/config.json5.
 #
-# It merges nothing: its App isn't on any bypass list, so each pull request needs an approval like any other.
+# Every pull request needs an approval, and GitHub merges none without it. The job `approve` gives it to those that Renovate
+# switched auto-merge on for: small updates, in repositories whose behaviour tests have to pass before a merge (decision
+# 0040). GitHub then merges them once those are green. The rest waits for a person. It approves as an App of its own,
+# tunnel49-weave-approve (renovate/approve-app.json), because GitHub lets nobody approve their own pull request.
+#
+# Both Apps trust this file on main, so any job here can be either of them. Never run an agent here.
 #
 # Renovate is a large Node program (decision 0029). So it runs in its own container, pinned by digest.
 # Its makers build that with pnpm from a lock file, without install scripts, and it holds no npm. All it is given is
@@ -89,8 +94,67 @@ jobs:
           if-no-files-found: ignore # it never started
           retention-days: 1
 
-  log:
+  approve:
     needs: renovate
+    if: github.ref == 'refs/heads/main' && !inputs.dry-run
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # sign in as the App, which has no private key
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: This organization's settings
+        uses: tunnel49/loom/.github/actions/settings@main
+        with:
+          from: weave
+          names: RENOVATE_APPROVE_CLIENT_ID
+
+      # The App may also write contents, or GitHub wouldn't count its approval. This token may not.
+      - name: Sign in to GitHub as the App that approves
+        id: token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ env.RENOVATE_APPROVE_CLIENT_ID }}
+          owner: ${{ github.repository_owner }}
+          repositories: loom,dialekt,loom-e2e
+          permission-pull-requests: write
+
+      - name: Approve what Renovate has set to merge
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          APPROVER: ${{ steps.token.outputs.app-slug }}[bot]
+          RENOVATE: tunnel49-weave-renovate[bot]
+          REPOSITORIES: tunnel49/loom tunnel49/dialekt tunnel49/loom-e2e
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        shell: bash # so that a pipe fails when any part of it does
+        run: |
+          body="Approved by rule, and read by nobody: an update by Renovate without a new major version merges once the required checks are green ([decision 0040](https://github.com/tunnel49/weave/blob/main/docs/decisions/0040-small-updates-merge-by-themselves/adr.md), [run]($URL))."
+          cd "$RUNNER_TEMP"
+          for repository in $REPOSITORIES; do
+            numbers=$(gh api "repos/$repository/pulls?state=open&per_page=100" |
+              jq -r --arg renovate "$RENOVATE" '.[] | select(.user.login == $renovate) | .number')
+            for number in $numbers; do
+              pull="repos/$repository/pulls/$number"
+              gh api "$pull" > pull.json
+              gh api "$pull/commits?per_page=100" > commits.json
+              gh api "$pull/reviews?per_page=100" > reviews.json
+              answer=$(jq -rn --arg renovate "$RENOVATE" --arg approver "$APPROVER" --slurpfile pull pull.json \
+                --slurpfile commits commits.json --slurpfile reviews reviews.json -f "$GITHUB_WORKSPACE/renovate/approve.jq")
+              if [ "$answer" = approve ]; then
+                # For the commit that was looked at: a later one withdraws it.
+                gh api "$pull/reviews" -f event=APPROVE -f commit_id="$(jq -r .head.sha pull.json)" -f body="$body" --jq '"approved: " + .html_url'
+              else
+                echo "$GITHUB_SERVER_URL/$repository/pull/$number $answer"
+              fi
+            done
+          done
+
+  log:
+    needs: [renovate, approve]
     if: always() && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -136,7 +200,7 @@ jobs:
       - name: Send the log to Grafana
         env:
           GOOGLE_TOKEN: ${{ steps.google.outputs.auth_token }}
-          RESULT: ${{ needs.renovate.result }}
+          RESULT: ${{ needs.approve.result == 'failure' && 'failure' || needs.renovate.result }}
           TRIGGER: ${{ github.event_name }}
           DRY_RUN: ${{ inputs.dry-run || false }}
           URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

@@ -39,7 +39,7 @@
   vulnerabilityAlerts: { groupName: "security fixes", commitMessageSuffix: "", minimumReleaseAge: "7 days" },
   packageRules: [
     { matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest"], groupName: "dependencies" },
-    { matchManagers: ["github-actions"], groupName: "GitHub Actions", separateMajorMinor: false },
+    { matchManagers: ["github-actions"], groupName: "GitHub Actions" },
     { matchDatasources: ["terraform-provider"], registryUrls: ["https://registry.opentofu.org"] },
     // Apart from the rest, since they change what Tackler's Plan runs with.
     { matchDepNames: ["opentofu/opentofu"], groupName: "OpenTofu" },
@@ -47,6 +47,16 @@
 
     // Renovate itself has a new version every day, so it is updated in the first week of a month only.
     { matchPackageNames: ["renovate/renovate"], groupName: "Renovate", schedule: ["* * 1-7 * *"] },
+
+    // Merged without a person (decision 0040): what isn't a new major version, in the repositories whose behaviour tests have to
+    // pass before a merge. Renovate switches on GitHub's auto-merge, and the job `approve` in renovate.yaml approves what has it.
+    // In a pull request with several updates, all have to be of these kinds.
+    {
+      matchRepositories: ["tunnel49/loom", "tunnel49/dialekt", "tunnel49/loom-e2e"],
+      matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest"],
+      automerge: true,
+      automergeStrategy: "squash",
+    },
 
     // Ours: used from main, and Tackler's own provider.
     { matchPackageNames: ["tunnel49/**", "tackler/github"], enabled: false },
