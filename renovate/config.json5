@@ -50,19 +50,28 @@
     { matchDepNames: ["opentofu/opentofu"], groupName: "OpenTofu" },
     { matchManagers: ["terraform"], groupName: "OpenTofu" },
 
-    // Renovate itself has a new version every day, so it is updated on the first day of a month only, and its open pull
-    // request isn't moved on to newer ones in between.
-    { matchPackageNames: ["renovate/renovate"], groupName: "Renovate", schedule: ["* * 1 * *"], updateNotScheduled: false },
+    // Renovate itself has a new version every day, so it is updated on Mondays only, and its open pull request isn't moved
+    // on to newer ones in between.
+    { matchPackageNames: ["renovate/renovate"], groupName: "Renovate", schedule: ["* * * * 1"], updateNotScheduled: false },
 
     // Merged without a person (decision 0040): what isn't a new major version, in the repositories whose behaviour tests have to
     // pass before a merge. Renovate switches on GitHub's auto-merge, and the job `approve` in renovate.yaml approves what has it.
-    // In a pull request with several updates, all have to be of these kinds.
+    // In a pull request with several updates, all have to be of these kinds. Tried in renovate/test.
     {
       matchRepositories: ["tunnel49/loom", "tunnel49/dialekt", "tunnel49/loom-e2e"],
       matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest"],
       automerge: true,
       automergeStrategy: "squash",
       prConcurrentLimit: 0, // those that wait for a person don't hold these up
+    },
+    // In weave only Renovate itself, which renovate/test tests.
+    {
+      matchRepositories: ["tunnel49/weave"],
+      matchPackageNames: ["renovate/renovate"],
+      matchUpdateTypes: ["minor", "patch", "pin", "pinDigest", "digest"],
+      automerge: true,
+      automergeStrategy: "squash",
+      prConcurrentLimit: 0,
     },
 
     // Ours: used from main, and Tackler's own provider.

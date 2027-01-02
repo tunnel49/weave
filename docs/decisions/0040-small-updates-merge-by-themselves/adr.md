@@ -7,7 +7,9 @@ green ([weave#116](https://github.com/tunnel49/weave/issues/116)).
 **For your Change**
 - It holds for loom, dialekt and loom-e2e. A repo joins once such tests run on its pull requests and are required: in
   `renovate/config.json5`, in the job `approve` of `renovate.yaml`, and with the App installed.
-- temple and weave lack the tests. In tackler a merge is used only after an Apply, so a person decides there.
+- In weave it holds for Renovate itself alone, at most once a week. `renovate/test` runs each new version of it with our own
+  settings before it merges ([weave#168](https://github.com/tunnel49/weave/issues/168)).
+- temple lacks such tests, and so does the rest of weave. In tackler a merge is used only after an Apply, so a person decides there.
 - Small updates below version 1.0 and of GitHub's actions merge too. Every version still waits 7 days.
 - The App is never installed on another repo, and approves nothing but this.
 - One that got through and was bad is reverted, and held back in `renovate/config.json5`.
@@ -18,7 +20,9 @@ green ([weave#116](https://github.com/tunnel49/weave/issues/116)).
   ([loom#1082](https://github.com/tunnel49/loom/issues/1082)).
 - loom's `factory-merge`: it is for what the factory built, and refuses workflow files.
 
-**The strongest case against:** ci runs only some workflows, so an action that only the others use merges untested.
+**The strongest case against:** ci runs only some workflows, so an action that only the others use merges untested. And
+Renovate is tested against a stand-in for GitHub, so a version that the real GitHub refuses merges, and stops all updates
+until it is reverted.
 
 **Look again when** a bad update got through, or tackler or a repo without tests gets many updates.
 

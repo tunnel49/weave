@@ -1,6 +1,6 @@
 # ci: weave's own check on every pull request. It reads the pull request's own files only: no secrets, and no token
 # beyond reading the contents. The ruleset is to require the job by its name, ci (tunnel49/weave#143).
-name: "Check · Rust"
+name: "Check · Tests"
 
 on:
   pull_request:
@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # with main, to see what changed
       # The version is in rust-toolchain.toml.
       - name: Rust
         run: rustup toolchain install
@@ -25,3 +26,25 @@ jobs:
         run: cargo clippy --locked --workspace --all-targets -- --deny warnings
       - name: Rust tests
         run: cargo test --locked --workspace
+
+      # The pinned Renovate, run with our settings (renovate/test): half a minute, so only when it can come out differently.
+      - name: Does this change Renovate
+        id: renovate
+        run: |
+          changed=$(git diff --name-only HEAD^1 HEAD -- renovate .github/workflows/renovate.yaml .github/workflows/ci.yaml)
+          echo "changed=${changed:+yes}" >> "$GITHUB_OUTPUT"
+      - name: Deno
+        if: steps.renovate.outputs.changed
+        env:
+          # renovate: datasource=github-release-attachments depName=denoland/deno
+          DENO_VERSION: 2.9.10
+          DENO_SHA256: 8ce63c0f2940d01c56d01c24669876398f2308ace98791f0648e882e09cb2b63
+        run: |
+          cd "$(mktemp -d)"
+          curl -fsSL -o deno.zip "https://github.com/denoland/deno/releases/download/v$DENO_VERSION/deno-x86_64-unknown-linux-gnu.zip"
+          echo "$DENO_SHA256  deno.zip" | sha256sum --check --quiet
+          unzip -q deno.zip
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Renovate tests
+        if: steps.renovate.outputs.changed
+        run: deno test --allow-all renovate/test
